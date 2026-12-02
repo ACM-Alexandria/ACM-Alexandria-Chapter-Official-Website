@@ -2,7 +2,7 @@ name: PR Coverage Comment
 
 on:
   workflow_run:
-    workflows: ["ACM Website CI/CD"]
+    workflows: ["ACM Website CI"]
     types:
       - completed
 
@@ -14,22 +14,31 @@ jobs:
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success'
     permissions:
+      actions: read
       pull-requests: write
     steps:
       - name: Download PR Coverage Data
         uses: actions/download-artifact@v4
         with:
           name: pr-coverage-data
+          path: pr-coverage
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
-          
+
       - name: Read PR number
         id: pr_info
-        run: echo "PR_NUMBER=$(cat pr_number)" >> $GITHUB_OUTPUT
+        run: |
+          PR=$(cat pr-coverage/pr_number)
+          # The artifact comes from a PR (possibly a fork), so only accept a plain number
+          if ! [[ "$PR" =~ ^[0-9]+$ ]]; then
+            echo "Invalid PR number"
+            exit 1
+          fi
+          echo "PR_NUMBER=$PR" >> "$GITHUB_OUTPUT"
 
       - name: Comment Coverage on PR
         uses: marocchino/sticky-pull-request-comment@v2
         with:
           number: ${{ steps.pr_info.outputs.PR_NUMBER }}
-          path: coverage_body.md
+          path: pr-coverage/coverage_body.md
           recreate: true
