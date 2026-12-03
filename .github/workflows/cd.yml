@@ -69,7 +69,9 @@ jobs:
             echo "Removing old backend JAR..."
             rm -f /home/alexhosting/ACM_Alexandria_website/backend/*.jar
 
-            echo "Removing old frontend index.html and assets..."
+            echo "Removing old frontend index.html, assets, robots.txt and sitemap.xml..."
+            rm -rf /home/alexhosting/public_html/robots.txt
+            rm -rf /home/alexhosting/public_html/sitemap.xml
             rm -rf /home/alexhosting/public_html/assets
             rm -f /home/alexhosting/public_html/index.html
             echo "Cleanup complete."
@@ -94,7 +96,7 @@ jobs:
           key: ${{ secrets.CPANEL_SSH_KEY }}
           passphrase: ${{ secrets.CPANEL_SSH_PASSPHRASE }}
           port: ${{ secrets.CPANEL_SSH_PORT }}
-          source: "frontend/dist/index.html,frontend/dist/assets"
+          source: "frontend/dist/index.html,frontend/dist/assets,frontend/dist/robots.txt,frontend/dist/sitemap.xml"
           target: "/home/alexhosting/public_html"
           strip_components: 2
 
