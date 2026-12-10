@@ -114,12 +114,15 @@ jobs:
             cd /home/alexhosting/ACM_Alexandria_website/backend
             
             # Using *.jar ensures it works even if you change the version number in Maven later
-              nohup java \
+              nohup /home/alexhosting/java/jdk-21.0.9/bin/java \
               -Xss256k \
+              -Xms256m \
+              -Xmx1g \
+              -XX:+ExitOnOutOfMemoryError \
               -XX:ParallelGCThreads=4 \
               -XX:ConcGCThreads=2 \
               -jar *.jar \
               --spring.config.location=file:./application-prod.properties \
-              > app.log 2>&1 &
+              >> app.log 2>&1 &
 
             echo "Server started successfully."
