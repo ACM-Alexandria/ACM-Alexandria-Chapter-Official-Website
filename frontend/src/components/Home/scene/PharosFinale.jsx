@@ -2,7 +2,7 @@ import { useCallback, useRef } from "react";
 import { FiArrowRight } from "react-icons/fi";
 import Pharos from "./Pharos";
 import { pharosFrameClass, pharosLight } from "./pharosGeometry";
-import { meetCta } from "../homeContent";
+import { meetCta, pharosSentence } from "../homeContent";
 import { shortName } from "../../../utils/format";
 import { useScrollFrame, clamp01 } from "../../../hooks/useScrollFrame";
 import TeamLogo from "../../ui/TeamLogo";
@@ -11,8 +11,7 @@ import TeamLogo from "../../ui/TeamLogo";
 // screen is shorter still, with no empty sky above, so the lighthouse takes more of its height.
 const stillFrameClass = "absolute bottom-[14%] right-[-4%] h-[78%] sm:bottom-[13%] sm:right-[4%] sm:h-[66%]";
 
-const sentence = "Alexandria lit the way for the ancient world. We light the way into computing.";
-const words = sentence.split(" ");
+const words = pharosSentence.split(" ");
 const stars = Array.from({ length: 60 }, (_, i) => ({ x: (i * 41.3) % 100, y: (i * 23.7) % 62, size: i % 6 === 0 ? 2.5 : 1.5, delay: (i % 5) * 0.8 }));
 
 // Sky slots for the committee and club chips, ordered from the lighthouse outward (right to left),

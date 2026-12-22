@@ -4,10 +4,14 @@ import OrgTree from "../../ui/OrgTree";
 import Portrait from "../../ui/Portrait";
 import Reveal from "../../ui/Reveal";
 import TeamTree, { TreeRoot } from "./TeamTree";
+import PhoneTeams from "./PhoneTeams";
+import { usePhone } from "../../../hooks/usePhone";
 import { muted, primaryButton, sectionLead, sectionTitle, sectionY, skeleton } from "../../ui/uiStyles";
 
 // The chapter's people: the high board as a photo tree, then every committee and club with its own heads.
+// On phones the high board is a plain grid, and the committees and the clubs are each a row of logos to pick from.
 const PeopleSection = ({ loading, highBoard, committees, clubs, currentSeason, myCommitteeId, onApply, onShowClub, isRegistrationModalOpen }) => {
+  const phone = usePhone();
   const groups = {
     committees: committees.map((c) => ({ ...c, image: c.logoUrl })),
     clubs: clubs.map((c) => ({ ...c, image: c.imageUrl })),
@@ -33,6 +37,36 @@ const PeopleSection = ({ loading, highBoard, committees, clubs, currentSeason, m
       </Reveal>
     </section>
   );
+
+  if (phone) {
+    const phoneTeams = (id, title, text, committee) => groups[id].length > 0 && (
+      <section id={id} className="scroll-mt-14 px-5 pb-9">
+        <h2 className={sectionTitle}>{title}</h2>
+        <p className={`mb-4 mt-1 text-pretty text-[15px] ${muted}`}>{text}</p>
+        <PhoneTeams label={title} teams={groups[id]} committee={committee} myCommitteeId={myCommitteeId} onApply={onApply} onShowClub={onShowClub} isRegistrationModalOpen={isRegistrationModalOpen} />
+      </section>
+    );
+    return (
+      <>
+        <section id="people" className="scroll-mt-14 px-5 py-9">
+          <div className="mb-4 flex items-end justify-between gap-4">
+            <div>
+              <h2 className={sectionTitle}>High board</h2>
+              <p className={`mt-1 text-[15px] ${muted}`}>Leading the {currentSeason ? `${currentSeason} season` : "chapter this year"}</p>
+            </div>
+            <Link to="/boards" className="-mb-2.5 -mr-2 flex h-11 shrink-0 items-center px-2 text-sm font-medium text-ocean-573 dark:text-ocean-316">Past boards</Link>
+          </div>
+          {loading ? (
+            <div className="grid grid-cols-2 gap-2.5">{[0, 1, 2, 3].map((i) => <div key={i} className={`aspect-[4/5] rounded-[1.25rem] ${skeleton}`} />)}</div>
+          ) : (
+            <ul className="grid grid-cols-2 gap-2.5">{highBoard.map((member) => <li key={member.name}><Portrait member={member} aspect="aspect-[4/5]" /></li>)}</ul>
+          )}
+        </section>
+        {!loading && phoneTeams("committees", "Committees", "Each one runs a part of the chapter.", true)}
+        {!loading && phoneTeams("clubs", "Clubs", "Learn and build with people into the same thing.", false)}
+      </>
+    );
+  }
 
   return (
     <>

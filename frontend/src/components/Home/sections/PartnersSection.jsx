@@ -2,7 +2,7 @@ import { FiGlobe } from "react-icons/fi";
 import Reveal from "../../ui/Reveal";
 import { muted, sectionLead, sectionTitle, sectionY, skeleton } from "../../ui/uiStyles";
 
-const item = "flex h-20 w-44 shrink-0 items-center justify-center px-6 sm:h-24 sm:w-56 sm:px-10";
+const item = "flex h-16 w-36 shrink-0 items-center justify-center px-5 sm:h-24 sm:w-56 sm:px-10";
 
 const Logo = ({ partner, copy = false }) => {
   const content = partner.imageUrl
@@ -24,9 +24,9 @@ const PartnersSection = ({ loading, partners }) => {
   return (
     <section id="partners" className={`scroll-mt-20 bg-white dark:bg-ocean-871 ${sectionY}`}>
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <Reveal className="mb-8 max-w-2xl sm:mb-10">
+        <Reveal className="mb-2 max-w-2xl sm:mb-10">
           <h2 className={sectionTitle}>Our partners</h2>
-          <p className={`mt-3 ${sectionLead} ${muted}`}>Organisations that share our commitment to technology, education, and community.</p>
+          <p className={`mt-1 sm:mt-3 ${sectionLead} ${muted}`}>Organisations that share our commitment to technology, education, and community.</p>
         </Reveal>
       </div>
       {loading ? (

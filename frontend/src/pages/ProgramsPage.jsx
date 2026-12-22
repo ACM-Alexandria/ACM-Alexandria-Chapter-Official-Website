@@ -11,6 +11,10 @@ import { eventDate, summary } from "../utils/format";
 import { skeleton } from "../components/ui/uiStyles";
 import { programPath } from "../utils/slug";
 import usePageMeta from "../hooks/usePageMeta";
+import { usePhone } from "../hooks/usePhone";
+import PhoneFeed from "../components/ui/PhoneFeed";
+import { programItem } from "../components/ui/feedItems";
+import ActivitySwitch from "../components/Layout/ActivitySwitch";
 
 const span = (program) => {
   if (!program.startDate) return program.time || "Schedule to be announced";
@@ -22,6 +26,7 @@ const span = (program) => {
 // The chapter's training programs. A card links to the program's own page.
 const ProgramsPage = () => {
   usePageMeta("programs");
+  const phone = usePhone();
   const list = usePagedList(fetchPrograms, "We couldn't load the programs. Please try again later.");
   const [params] = useSearchParams();
   // Links from before programs had their own pages (/programs?openProgramId=7) go to the program's page.
@@ -31,7 +36,8 @@ const ProgramsPage = () => {
   return (
     <SiteLayout>
       <PageHero eyebrow="Programs" title="Longer tracks that build real skills" text="Programs meet every week and go deep on one topic. Register while a program is open." />
-      <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[1280px] px-5 pb-12 pt-5 sm:px-8 sm:py-20">
+        <ActivitySwitch />
         {list.loading ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 3 }, (_, i) => <div key={i} className={`aspect-[4/5] rounded-3xl ${skeleton}`} />)}
@@ -42,7 +48,7 @@ const ProgramsPage = () => {
           <EmptyState icon={FiBookOpen} title="No programs right now" text="New programs are announced at the start of each term." />
         ) : (
           <>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {phone ? <PhoneFeed items={list.items.map(programItem)} level="h2" /> : <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {list.items.map((program, i) => (
                 <MediaCard
                   key={program.id}
@@ -55,7 +61,7 @@ const ProgramsPage = () => {
                   to={programPath(program)}
                 />
               ))}
-            </div>
+            </div>}
             <Pagination page={list.page} totalPages={list.totalPages} onChange={list.setPage} />
           </>
         )}

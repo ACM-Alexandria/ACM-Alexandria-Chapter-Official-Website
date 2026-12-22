@@ -14,6 +14,12 @@ export const eventDate = (iso) => {
   };
 };
 
+// A location that is only a room number ("304", "A12") reads as a room; anything else is already a place's name.
+export const placeName = (location = "") => {
+  const place = (location || "").trim();
+  return /^[A-Za-z]?\d+[A-Za-z]?$/.test(place) ? `Room ${place}` : place;
+};
+
 // An event is over once its end time (or its start time, when it has no end) has passed.
 export const isEventPast = (event) => {
   const end = event?.endTime || event?.eventTime;

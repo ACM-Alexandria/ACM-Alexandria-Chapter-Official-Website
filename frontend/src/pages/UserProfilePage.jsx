@@ -274,7 +274,7 @@ const UserProfilePage = () => {
   return (
     <SiteLayout>
       <PageHero eyebrow="Your profile" title="Your details and points" text="Keep your contact details current so committees and event organisers can reach you." />
-      <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-[1280px] px-5 pb-12 pt-6 sm:px-8 sm:py-16">
         {loading ? (
           <div className="grid gap-8 lg:grid-cols-[320px_1fr]" aria-busy="true" aria-label="Loading profile">
             <div className={`h-80 rounded-[2rem] ${skeleton}`} />

@@ -130,12 +130,12 @@ const FAQPage = () => {
         </div>
       </PageHero>
 
-      <div className="mx-auto max-w-[1080px] px-5 py-12 sm:px-8 sm:py-16">
-        <div className="grid gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
+      <div className="mx-auto max-w-[1080px] px-5 pb-12 pt-6 sm:px-8 sm:py-16">
+        <div className="grid gap-4 sm:gap-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
           {status === "ready" && groups.length > 0 && <FaqNav groups={groups} activeId={activeId || groups[0].id} />}
 
           <div className={`min-w-0 ${status === "ready" && groups.length > 0 ? "" : "lg:col-span-2"}`}>
-            <p role="status" aria-live="polite" className={`mb-8 min-h-5 text-sm ${muted}`}>
+            <p role="status" aria-live="polite" className={`text-sm empty:hidden max-sm:mb-4 sm:mb-8 sm:min-h-5 sm:empty:block ${muted}`}>
               {status === "ready" && needle && (shown > 0 ? `${shown} ${shown === 1 ? "result" : "results"} for “${query.trim()}”` : "")}
             </p>
 
@@ -160,10 +160,10 @@ const FAQPage = () => {
             )}
 
             {status === "ready" && (
-              <div className="space-y-14">
+              <div className="space-y-9 sm:space-y-14">
                 {groups.map((group) => (
                   <section key={group.id} id={group.id} data-faq-topic aria-labelledby={`${group.id}-title`} className="scroll-mt-28">
-                    <h2 id={`${group.id}-title`} className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">{group.label}</h2>
+                    <h2 id={`${group.id}-title`} className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-white">{group.label}</h2>
                     <ul className="mt-3">
                       {group.items.map((faq) => <FaqItem key={faq.id} faq={faq} query={query} open={open.has(faq.id)} onToggle={() => toggle(faq.id)} />)}
                     </ul>
@@ -174,7 +174,7 @@ const FAQPage = () => {
           </div>
         </div>
 
-        <Reveal className="mt-20 flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-ocean-794 p-8 text-white sm:flex-row sm:items-center sm:p-10 dark:bg-ocean-820">
+        <Reveal className="mt-11 flex flex-col items-start justify-between gap-5 rounded-[1.25rem] bg-ocean-794 p-5 sm:mt-20 sm:gap-6 sm:rounded-[2rem] text-white sm:flex-row sm:items-center sm:p-10 dark:bg-ocean-820">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Didn’t find your answer?</h2>
             <p className="mt-1 max-w-xl text-ocean-114">Send us an email and the team will point you in the right direction.</p>

@@ -5,6 +5,11 @@ export const contactEmail = "alexandria.acm.chapter@gmail.com";
 // The closing call to action of the lighthouse scene: it scrolls to the chapter's people.
 export const meetCta = { href: "#people", label: "Meet the chapter" };
 
+// The line the lighthouse's beam lights up, word by word.
+export const pharosSentence = "Alexandria lit the way for the ancient world. We light the way into computing.";
+// The same line as phones set it, in short lines that fit beside the lighthouse.
+export const pharosLines = [["Alexandria", "lit the way", "for the ancient", "world."], ["We light", "the way into", "computing."]];
+
 // The hero's three totals from /api/stats, each rounded down to the nearest ten and shown with a "+"
 // (exact below ten): every user account, ACM members (members and the three boards), and event plus
 // program registrations.

@@ -4,6 +4,10 @@ import { FiArrowUpRight, FiBookOpen, FiClock } from "react-icons/fi";
 import SectionIntro from "./SectionIntro";
 import { useScrollFrame, clamp01, prefersReducedMotion } from "../../../hooks/useScrollFrame";
 import { card, cardTitle, muted, panelRadius, sectionY, skeleton } from "../../ui/uiStyles";
+import PhoneFeed from "../../ui/PhoneFeed";
+import Reveal from "../../ui/Reveal";
+import { programItem } from "../../ui/feedItems";
+import { usePhone } from "../../../hooks/usePhone";
 import { eventDate, summary } from "../../../utils/format";
 import { programPath } from "../../../utils/slug";
 
@@ -20,8 +24,10 @@ const dateRange = (start, end) => {
 };
 
 // Programs as a deck of cards: each one sticks near the top while the next slides up over it, and the card
-// underneath shrinks and dims as it is covered. A card opens the program's details.
+// underneath shrinks and dims as it is covered. A card opens the program's details. Phones get the newest program's
+// poster and short rows instead.
 const ProgramsSection = ({ loading, programs, count }) => {
+  const phone = usePhone();
   const stackRef = useRef(null);
   // --cover goes 0→1 on a card while the next card slides over it.
   const onFrame = useCallback(() => {
@@ -42,12 +48,14 @@ const ProgramsSection = ({ loading, programs, count }) => {
 
   return (
     <section id="programs" className={`scroll-mt-20 ${sectionY}`}>
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-5 sm:gap-12 sm:px-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-5 px-5 sm:gap-12 sm:px-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
         <div className="lg:sticky lg:top-28 lg:order-2">
           <SectionIntro icon={FiBookOpen} label="Programs" count={count} countLabel={count === 1 ? "training program" : "training programs"} text="Longer tracks that meet every week and build real skills." to="/programs" cta="See all programs" />
         </div>
 
-        {loading ? <div className={`h-[420px] lg:order-1 ${panelRadius} ${skeleton}`} /> : (
+        {loading ? <div className={`h-[420px] lg:order-1 ${panelRadius} ${skeleton}`} /> : phone ? (
+          <Reveal><PhoneFeed items={shown.map(programItem)} /></Reveal>
+        ) : (
           <div ref={stackRef} className="flex flex-col gap-6 pb-4 lg:order-1">
             {shown.map((program, i) => {
               const range = dateRange(program.startDate, program.endDate);

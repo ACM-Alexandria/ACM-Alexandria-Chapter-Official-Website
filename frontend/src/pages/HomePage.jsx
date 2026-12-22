@@ -7,6 +7,8 @@ import { useSmoothScroll } from "../hooks/useSmoothScroll";
 import IslandNav from "../components/Layout/IslandNav";
 import SiteFooter from "../components/Layout/SiteFooter";
 import HeroPharos from "../components/Home/scene/HeroPharos";
+import PhoneHero from "../components/Home/scene/PhoneHero";
+import PhonePharos from "../components/Home/scene/PhonePharos";
 import GallerySection from "../components/Home/sections/GallerySection";
 import ExclusiveFormsSection from "../components/Home/sections/ExclusiveFormsSection";
 import PeopleSection from "../components/Home/sections/PeopleSection";
@@ -19,6 +21,7 @@ import ExclusiveFormDetailsSidebar from "../components/details/ExclusiveFormDeta
 import RegistrationModal from "../components/registration/RegistrationModal";
 import { emptyHomeData, fetchHomeData } from "../components/Home/homeData";
 import usePageMeta from "../hooks/usePageMeta";
+import { usePhone } from "../hooks/usePhone";
 
 // The public home page: the hero and lighthouse scene, the gallery, the chapter's people, then events,
 // programs, and ACM Radio, with the exclusive forms (the backend leaves out internal ones for visitors and the plain
@@ -27,6 +30,7 @@ import usePageMeta from "../hooks/usePageMeta";
 // is left out. Design: docs/home-page-redesign/DESIGN.md.
 const HomePage = () => {
   usePageMeta("home");
+  const phone = usePhone();
   const { isAuthenticated, isLoading: authLoading, user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [data, setData] = useState(emptyHomeData);
@@ -121,7 +125,9 @@ const HomePage = () => {
     <div className="hp admin-ui min-h-screen bg-ocean-31 text-slate-800 dark:bg-ocean-911 dark:text-slate-100">
       <IslandNav links={links} />
 
-      <HeroPharos committees={committees} clubs={clubs} stats={data.stats} signedIn={isAuthenticated} />
+      {phone
+        ? <><PhoneHero stats={data.stats} signedIn={isAuthenticated} hasForms={forms.length > 0} /><PhonePharos /></>
+        : <HeroPharos committees={committees} clubs={clubs} stats={data.stats} signedIn={isAuthenticated} />}
 
       {data.gallery.length > 0 && <GallerySection images={data.gallery} />}
 
@@ -161,7 +167,7 @@ const HomePage = () => {
         entityName={data.committees.find((c) => c.id === committeeId)?.name || ""}
       />
 
-      {forms.length > 0 && (
+      {!phone && forms.length > 0 && (
         <a
           href="#exclusive-forms"
           className={`fixed bottom-6 right-6 z-30 inline-flex h-12 items-center gap-2 rounded-xl bg-ocean-676 px-5 text-sm font-semibold text-white shadow-[0_14px_40px_-12px_color-mix(in_srgb,var(--color-ocean-910)_60%,transparent)] transition-all duration-500 hover:bg-ocean-808 dark:bg-ocean-461 dark:text-ocean-910 ${showFormsButton ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-16 opacity-0"}`}

@@ -71,16 +71,16 @@ const RulesPage = () => {
   return (
     <SiteLayout>
       <PageHero eyebrow="Rules" title="How we work together" text="Guiding principles, collaborative values, and standards of excellence for the ACM Alexandria Student Chapter community." />
-      <div className="mx-auto max-w-[1280px] space-y-20 px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[1280px] space-y-11 px-5 pb-12 pt-9 sm:space-y-20 sm:px-8 sm:py-20">
         <section id="code-of-conduct" aria-labelledby="conduct-heading">
           <Reveal>
-            <h2 id="conduct-heading" className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Code of conduct</h2>
+            <h2 id="conduct-heading" className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Code of conduct</h2>
             <p className={`mt-2 text-lg ${muted}`}>What every member of the community can expect from each other.</p>
           </Reveal>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="mt-5 grid gap-3 sm:mt-8 sm:gap-5 md:grid-cols-2">
             {conduct.map((item, i) => (
               <Reveal key={item.title} delay={(i % 2) * 80}>
-                <article className={`flex h-full gap-5 rounded-[2rem] p-6 sm:p-8 ${card}`}>
+                <article className={`flex h-full gap-4 rounded-[1.25rem] p-4 sm:gap-5 sm:rounded-[2rem] sm:p-8 ${card}`}>
                   <IconBox icon={item.icon} />
                   <div>
                     <h3 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">{item.title}</h3>
@@ -94,7 +94,7 @@ const RulesPage = () => {
 
         <section id="internal-policies" aria-labelledby="policies-heading">
           <Reveal>
-            <h2 id="policies-heading" className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Internal member policies</h2>
+            <h2 id="policies-heading" className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Internal member policies</h2>
             <p className={`mt-2 text-lg ${muted}`}>How tasks, attendance, warnings, and recognition work inside the chapter.</p>
           </Reveal>
           {isMember ? (
