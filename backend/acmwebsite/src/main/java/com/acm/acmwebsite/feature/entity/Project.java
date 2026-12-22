@@ -1,5 +1,6 @@
 package com.acm.acmwebsite.feature.entity;
 
+import com.acm.acmwebsite.User_Authentication.entity.User;
 import com.acm.acmwebsite.feature.enums.ProjectLinkType;
 import com.acm.acmwebsite.feature.enums.ProjectStatus;
 import jakarta.persistence.*;
@@ -7,6 +8,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -104,7 +107,14 @@ public class Project {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class TeamMember {
-        @Column(nullable = false, length = 80)
+        // The member's account, when they have one: their name, photo and LinkedIn are then read from it. Deleting the
+        // account leaves them on the team under the name below. Eager, so a team is loaded with one query.
+        @ManyToOne(fetch = FetchType.EAGER)
+        @JoinColumn(name = "user_id")
+        @OnDelete(action = OnDeleteAction.SET_NULL)
+        private User user;
+
+        @Column(nullable = false)
         private String name;
 
         @Column(name = "member_role", length = 80)

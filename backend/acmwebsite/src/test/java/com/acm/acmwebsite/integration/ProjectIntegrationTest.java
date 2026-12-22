@@ -30,16 +30,20 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -219,6 +223,65 @@ class ProjectIntegrationTest {
                 .andExpect(status().isOk());
     }
 
+    @Test
+    @DisplayName("A linked team member shows what is on their account, also after they change it; visitors don't get the account id")
+    void linkedMemberFollowsAccount() throws Exception {
+        User account = account("Old Name");
+        long id = create(withTeam(new ProjectDto.TeamMember(account.getId(), "Ignored", "Lead", "https://ignored.test", "https://ignored.test/1.png"),
+                new ProjectDto.TeamMember(null, "Graduate", null, null, null)));
+
+        mockMvc.perform(get("/api/projects/{id}", id))
+                .andExpect(jsonPath("$.team[*].name", contains("Old Name", "Graduate")))
+                .andExpect(jsonPath("$.team[0].role", equalTo("Lead")))
+                .andExpect(jsonPath("$.team[0].linkedinUrl", equalTo("https://www.linkedin.com/in/linked")))
+                .andExpect(jsonPath("$.team[0].imageUrl", equalTo("https://img.test/photo.png")))
+                .andExpect(jsonPath("$.team[0].userId", nullValue()))
+                .andExpect(content().string(not(containsString(account.getId().toString()))))
+                .andExpect(content().string(not(containsString(account.getEmail()))));
+        mockMvc.perform(as(highBoard, get("/api/projects/manage")))
+                .andExpect(jsonPath("$[0].team[0].userId", equalTo(account.getId().toString())))
+                .andExpect(content().string(not(containsString(account.getEmail()))));
+
+        userRepository.findById(account.getId()).orElseThrow().setName("New Name");
+        flush();
+        mockMvc.perform(get("/api/projects/{id}", id)).andExpect(jsonPath("$.team[0].name", equalTo("New Name")));
+    }
+
+    @Test
+    @DisplayName("Deleting a linked account works and leaves the member's name on the team")
+    void deletedAccountKeepsName() throws Exception {
+        User account = account("Leaving Member");
+        long id = create(withTeam(new ProjectDto.TeamMember(account.getId(), "Leaving Member", "Lead", null, null)));
+
+        userRepository.deleteById(account.getId());
+        flush();
+
+        mockMvc.perform(get("/api/projects/{id}", id))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.team[*].name", contains("Leaving Member")))
+                .andExpect(jsonPath("$.team[0].role", equalTo("Lead")))
+                .andExpect(jsonPath("$.team[0].imageUrl", nullValue()));
+    }
+
+    @Test
+    @DisplayName("Linking an account that doesn't exist is refused with the member's name")
+    void unknownAccountIsRefused() throws Exception {
+        ProjectDto project = withTeam(new ProjectDto.TeamMember(UUID.randomUUID(), "Somebody", null, null, null));
+        mockMvc.perform(as(highBoard, post("/api/projects")).contentType(MediaType.APPLICATION_JSON).content(json(project)))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message", containsString("Somebody")));
+    }
+
+    private User account(String name) {
+        return userRepository.save(User.builder().email("linked@projects.example.com").name(name).role(Role.ACM_MEMBER)
+                .emailConfirmed(true).passwordHash("hashedPassword").profileImageUrl("https://img.test/photo.png")
+                .linkedinUrl("https://www.linkedin.com/in/linked").build());
+    }
+
+    private ProjectDto withTeam(ProjectDto.TeamMember... team) {
+        return new ProjectDto(null, "TaskStream", "Line", null, null, ProjectStatus.LIVE, true, null, null, null, null, List.of(team));
+    }
+
     private void refused(ProjectDto project, String message) throws Exception {
         mockMvc.perform(as(highBoard, post("/api/projects")).contentType(MediaType.APPLICATION_JSON).content(json(project)))
                 .andExpect(status().isBadRequest())
@@ -227,7 +290,7 @@ class ProjectIntegrationTest {
 
     private ProjectDto with(String logo, List<ProjectDto.Link> links, String linkedin) {
         return new ProjectDto(null, "Name", "Line", null, logo, ProjectStatus.LIVE, true, links, null, null, null,
-                List.of(new ProjectDto.TeamMember("Member", "Lead", linkedin)));
+                List.of(new ProjectDto.TeamMember(null, "Member", "Lead", linkedin, null)));
     }
 
     private ProjectDto full(String name, boolean published) {
@@ -239,7 +302,7 @@ class ProjectIntegrationTest {
                 List.of(new ProjectDto.Feature("Reminders", "On Telegram"), new ProjectDto.Feature("Tracking", null)),
                 List.of("https://img.test/1.png", "https://img.test/2.png"),
                 List.of("React", "Java 21"),
-                List.of(new ProjectDto.TeamMember("Member One", "Lead", "https://www.linkedin.com/in/one")));
+                List.of(new ProjectDto.TeamMember(null, "Member One", "Lead", "https://www.linkedin.com/in/one", null)));
     }
 
     private long create(ProjectDto project) throws Exception {

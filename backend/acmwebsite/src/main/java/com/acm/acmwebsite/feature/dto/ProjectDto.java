@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import java.util.List;
+import java.util.UUID;
 
 // A project with everything shown on its page. Also what the admin form sends; id is ignored there.
 public record ProjectDto(
@@ -77,9 +78,12 @@ public record ProjectDto(
     ) {
     }
 
+    // With a userId, the name, photo and LinkedIn are the ones on that account. Visitors never receive the userId.
     public record TeamMember(
+            UUID userId,
+
             @NotBlank(message = "Team member name is required")
-            @Size(max = 80, message = "Team member name can be up to 80 characters")
+            @Size(max = 255, message = "Team member name is too long")
             String name,
 
             @Size(max = 80, message = "Team member role can be up to 80 characters")
@@ -87,7 +91,10 @@ public record ProjectDto(
 
             @Pattern(regexp = WEB_URL_OR_EMPTY, message = "LinkedIn address must start with http:// or https://")
             @Size(max = 500, message = "LinkedIn address is too long")
-            String linkedinUrl
+            String linkedinUrl,
+
+            // Only sent to the site; ignored when saving
+            String imageUrl
     ) {
     }
 }

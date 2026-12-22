@@ -9,6 +9,7 @@ import ToggleRow from "../SharedComponents/ToggleRow";
 import {
   fieldClass, hintClass, iconButtonDangerClass, labelClass, noticeClass, primaryButtonClass, secondaryButtonClass, textareaClass,
 } from "../SharedComponents/adminStyles";
+import TeamMemberRow from "./TeamMemberRow";
 import { emptyFeature, emptyLink, emptyMember, problemWith, toForm, toProject } from "./projectForm";
 
 const TAGLINE_MAX = 120;
@@ -267,14 +268,17 @@ const ProjectFormModal = ({ project, confirm, onClose, onSaved }) => {
           <Technologies values={form.technologies} draft={techDraft} setDraft={setTechDraft} onChange={(technologies) => set({ technologies })} />
         </Group>
 
-        <Group title="Team" hint="The members who built it.">
+        <Group title="Team" hint="Search for the members who built it. Their name, photo and LinkedIn come from their account and stay up to date. You can also type the name of someone without an account.">
           {form.team.map((member) => (
-            <div key={member.key} className={`${line} sm:grid-cols-[repeat(3,minmax(0,1fr))_auto]`}>
-              <input aria-label="Member name" placeholder="Name" maxLength={80} value={member.name} onChange={(e) => setRow("team", member.key, { name: e.target.value })} className={fieldClass} />
-              <input aria-label="Role" placeholder="Role" maxLength={80} value={member.role} onChange={(e) => setRow("team", member.key, { role: e.target.value })} className={`${fieldClass} ${below}`} />
-              <input type="text" inputMode="url" autoCapitalize="none" aria-label="LinkedIn address" placeholder="LinkedIn (optional)" maxLength={500} value={member.linkedinUrl} onChange={(e) => setRow("team", member.key, { linkedinUrl: e.target.value })} className={`${fieldClass} ${below}`} />
-              <RemoveButton label={`Remove ${member.name || "member"}`} onClick={() => removeRow("team", member.key)} />
-            </div>
+            <TeamMemberRow
+              key={member.key}
+              member={member}
+              linkedIds={form.team.map((m) => m.userId).filter(Boolean)}
+              onChange={(changes) => setRow("team", member.key, changes)}
+              below={below}
+              className={line}
+              removeButton={<RemoveButton label={`Remove ${member.name || "member"}`} onClick={() => removeRow("team", member.key)} />}
+            />
           ))}
           {form.team.length < 60 && <AddButton onClick={() => addRow("team", emptyMember())}>Add member</AddButton>}
         </Group>

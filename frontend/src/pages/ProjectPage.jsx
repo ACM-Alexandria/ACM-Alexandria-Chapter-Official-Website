@@ -84,7 +84,7 @@ const Team = ({ team }) => (
   <ul className="mt-2 divide-y divide-ocean-69 dark:divide-white/10">
     {team.map((member, i) => (
       <li key={i} className="flex items-center gap-3 py-3">
-        <Avatar name={member.name} className="h-10 w-10 text-sm" />
+        <Avatar name={member.name} src={member.imageUrl} className="h-10 w-10 text-sm" />
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-semibold leading-snug text-slate-900 dark:text-white">{member.name}</p>
           {member.role && <p className={`text-sm leading-snug ${muted}`}>{member.role}</p>}

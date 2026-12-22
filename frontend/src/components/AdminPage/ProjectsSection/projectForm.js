@@ -6,7 +6,8 @@ export const row = (values) => ({ key: ++nextKey, ...values });
 
 export const emptyLink = (type) => row({ type, url: "" });
 export const emptyFeature = () => row({ title: "", text: "" });
-export const emptyMember = () => row({ name: "", role: "", linkedinUrl: "" });
+// userId links a member to their account, which then supplies the name, photo and LinkedIn
+export const emptyMember = () => row({ userId: null, name: "", role: "", linkedinUrl: "", imageUrl: "" });
 
 export const toForm = (project) => ({
   name: project?.name || "",
@@ -19,7 +20,7 @@ export const toForm = (project) => ({
   features: project ? project.features.map((f) => row({ title: f.title, text: f.text || "" })) : [emptyFeature()],
   screenshots: project?.screenshots || [],
   technologies: project?.technologies || [],
-  team: project ? project.team.map((m) => row({ name: m.name, role: m.role || "", linkedinUrl: m.linkedinUrl || "" })) : [emptyMember()],
+  team: project ? project.team.map((m) => row({ userId: m.userId, name: m.name, role: m.role || "", linkedinUrl: m.userId ? "" : m.linkedinUrl || "", imageUrl: m.imageUrl || "" })) : [emptyMember()],
 });
 
 // "taskstream.com" -> "https://taskstream.com"
@@ -50,7 +51,7 @@ export const toProject = (form) => ({
   technologies: form.technologies,
   team: form.team
     .filter((m) => m.name.trim() || m.role.trim() || m.linkedinUrl.trim())
-    .map((m) => ({ name: m.name.trim(), role: m.role.trim(), linkedinUrl: webAddress(m.linkedinUrl) })),
+    .map((m) => ({ userId: m.userId, name: m.name.trim(), role: m.role.trim(), linkedinUrl: webAddress(m.linkedinUrl) })),
 });
 
 // The first problem in words, or null. The API checks again.
@@ -60,6 +61,7 @@ export const problemWith = (project) => {
   if (project.links.some((l) => !isWebAddress(l.url))) return "One of the links isn't a web address. It should look like https://example.com.";
   if (project.features.some((f) => !f.title)) return "Every feature needs a name.";
   if (project.team.some((m) => !m.name)) return "Every team member needs a name.";
+  if (project.team.some((m) => !m.userId && m.name.includes("@"))) return "Pick the team member from the list, or type their name instead of an email.";
   if (project.team.some((m) => m.linkedinUrl && !isWebAddress(m.linkedinUrl))) return "One of the LinkedIn addresses isn't a web address.";
   return null;
 };

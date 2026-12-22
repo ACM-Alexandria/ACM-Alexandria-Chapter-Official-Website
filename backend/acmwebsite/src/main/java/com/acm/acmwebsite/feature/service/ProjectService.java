@@ -1,5 +1,7 @@
 package com.acm.acmwebsite.feature.service;
 
+import com.acm.acmwebsite.User_Authentication.entity.User;
+import com.acm.acmwebsite.User_Authentication.repository.UserRepository;
 import com.acm.acmwebsite.core.constants.CacheNames;
 import com.acm.acmwebsite.feature.dto.ProjectCardDto;
 import com.acm.acmwebsite.feature.dto.ProjectDto;
@@ -13,15 +15,21 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Service
 public class ProjectService {
 
     private final ProjectRepository projectRepository;
+    private final UserRepository userRepository;
 
-    public ProjectService(ProjectRepository projectRepository) {
+    public ProjectService(ProjectRepository projectRepository, UserRepository userRepository) {
         this.projectRepository = projectRepository;
+        this.userRepository = userRepository;
     }
 
     @Cacheable(value = CacheNames.PROJECTS, key = "'published'")
@@ -32,16 +40,16 @@ public class ProjectService {
                 .toList();
     }
 
-    @Cacheable(value = CacheNames.PROJECTS, key = "#id")
+    // Not cached: the team shows what is on the members' accounts, which they can change at any time
     @Transactional(readOnly = true)
     public ProjectDto getPublishedProject(Long id) {
-        return projectRepository.findByIdAndPublishedTrue(id).map(this::toDto).orElseThrow(() -> notFound(id));
+        return projectRepository.findByIdAndPublishedTrue(id).map(p -> toDto(p, false)).orElseThrow(() -> notFound(id));
     }
 
     // Drafts included: for the admin panel only
     @Transactional(readOnly = true)
     public List<ProjectDto> getAllProjects() {
-        return projectRepository.findAllByOrderByDisplayOrderAscIdAsc().stream().map(this::toDto).toList();
+        return projectRepository.findAllByOrderByDisplayOrderAscIdAsc().stream().map(p -> toDto(p, true)).toList();
     }
 
     @CacheEvict(value = CacheNames.PROJECTS, allEntries = true)
@@ -50,7 +58,7 @@ public class ProjectService {
         Project project = new Project();
         copyFields(dto, project);
         project.setDisplayOrder(projectRepository.findHighestDisplayOrder() + 1);
-        return toDto(projectRepository.save(project));
+        return toDto(projectRepository.save(project), true);
     }
 
     @CacheEvict(value = CacheNames.PROJECTS, allEntries = true)
@@ -58,7 +66,7 @@ public class ProjectService {
     public ProjectDto updateProject(Long id, ProjectDto dto) {
         Project project = findProject(id);
         copyFields(dto, project);
-        return toDto(projectRepository.save(project));
+        return toDto(projectRepository.save(project), true);
     }
 
     @CacheEvict(value = CacheNames.PROJECTS, allEntries = true)
@@ -103,8 +111,33 @@ public class ProjectService {
                 f -> new Project.Feature(f.title().trim(), trimToNull(f.text())));
         replace(project.getScreenshots(), dto.screenshots(), String::trim);
         replace(project.getTechnologies(), dto.technologies(), String::trim);
-        replace(project.getTeam(), dto.team(),
-                m -> new Project.TeamMember(m.name().trim(), trimToNull(m.role()), trimToNull(m.linkedinUrl())));
+        Map<UUID, User> accounts = findAccounts(dto.team());
+        replace(project.getTeam(), dto.team(), m -> toTeamMember(m, accounts));
+    }
+
+    private Map<UUID, User> findAccounts(List<ProjectDto.TeamMember> team) {
+        if (team == null) {
+            return Map.of();
+        }
+        List<UUID> ids = team.stream().map(ProjectDto.TeamMember::userId).filter(Objects::nonNull).distinct().toList();
+        return userRepository.findAllById(ids).stream().collect(Collectors.toMap(User::getId, Function.identity()));
+    }
+
+    private Project.TeamMember toTeamMember(ProjectDto.TeamMember member, Map<UUID, User> accounts) {
+        String name = member.name().trim();
+        if (member.userId() == null) {
+            return new Project.TeamMember(null, name, trimToNull(member.role()), trimToNull(member.linkedinUrl()));
+        }
+        User account = accounts.get(member.userId());
+        if (account == null) {
+            throw new ResourceNotFoundException(
+                    "The account of " + name + " no longer exists. Remove them from the team or type their name instead.");
+        }
+        return new Project.TeamMember(account, nameOf(account, name), trimToNull(member.role()), null);
+    }
+
+    private String nameOf(User account, String otherwise) {
+        return account.getName() == null || account.getName().isBlank() ? otherwise : account.getName().trim();
     }
 
     private <S, T> void replace(List<T> target, List<S> source, Function<S, T> convert) {
@@ -118,14 +151,23 @@ public class ProjectService {
         return value == null || value.isBlank() ? null : value.trim();
     }
 
-    private ProjectDto toDto(Project p) {
+    // Account ids are only for the admin form
+    private ProjectDto toDto(Project p, boolean forAdmins) {
         return new ProjectDto(p.getId(), p.getName(), p.getTagline(), p.getDescription(), p.getLogoUrl(),
                 p.getStatus(), p.isPublished(),
                 p.getLinks().stream().map(l -> new ProjectDto.Link(l.getType(), l.getUrl())).toList(),
                 p.getFeatures().stream().map(f -> new ProjectDto.Feature(f.getTitle(), f.getText())).toList(),
                 List.copyOf(p.getScreenshots()),
                 List.copyOf(p.getTechnologies()),
-                p.getTeam().stream()
-                        .map(m -> new ProjectDto.TeamMember(m.getName(), m.getRole(), m.getLinkedinUrl())).toList());
+                p.getTeam().stream().map(m -> toDto(m, forAdmins)).toList());
+    }
+
+    private ProjectDto.TeamMember toDto(Project.TeamMember member, boolean forAdmins) {
+        User account = member.getUser();
+        if (account == null) {
+            return new ProjectDto.TeamMember(null, member.getName(), member.getRole(), member.getLinkedinUrl(), null);
+        }
+        return new ProjectDto.TeamMember(forAdmins ? account.getId() : null, nameOf(account, member.getName()),
+                member.getRole(), trimToNull(account.getLinkedinUrl()), trimToNull(account.getProfileImageUrl()));
     }
 }
