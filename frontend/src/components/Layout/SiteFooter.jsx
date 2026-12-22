@@ -11,6 +11,7 @@ import { fetchNewsSubscriptionStatus, fetchSocialLinks, subscribeToNews, unsubsc
 import { contactEmail as fallbackEmail } from "../Home/homeContent";
 
 const icons = { Facebook: FiFacebook, Instagram: FiInstagram, LinkedIn: FiLinkedin, Linkedin: FiLinkedin, YouTube: FiYoutube, Youtube: FiYoutube, X: FiTwitter, Twitter: FiTwitter };
+const sourceUrl = "https://github.com/ACM-Alexandria/ACM-Alexandria-Chapter-Official-Website";
 const linkClass = "text-sm text-ocean-145 transition-colors hover:text-white";
 const heading = "text-sm font-semibold text-white";
 
@@ -128,7 +129,10 @@ const SiteFooter = ({ social, links = [], showPartners = false }) => {
 
         <div className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-5 sm:pt-6 sm:mt-12 text-xs text-ocean-145/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Alexandria University ACM Student Chapter</p>
-          <Link to="/privacy" className="font-medium text-ocean-145 transition-colors hover:text-white max-sm:-my-2 max-sm:py-2">Privacy policy</Link>
+          <ul className="flex flex-wrap gap-x-6 font-medium text-ocean-145 max-sm:-my-2 max-sm:[&_a]:inline-block max-sm:[&_a]:py-2">
+            <li><Link to="/privacy" className="transition-colors hover:text-white">Privacy policy</Link></li>
+            <li><a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">Source code (MIT license)<span className="sr-only"> on GitHub, opens in a new tab</span></a></li>
+          </ul>
         </div>
       </div>
 

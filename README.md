@@ -132,6 +132,12 @@ Please read our [Contributing Guidelines](CONTRIBUTING.md) to understand:
 
 ---
 
+## 📄 License
+
+Released under the [MIT License](LICENSE). Other chapters are welcome to reuse this code for their own websites. The ACM name and the chapter's logo are not covered by the license.
+
+---
+
 ## 📞 Mentors & Core Team
 
 For help, questions, or guidance, feel free to reach out to our project mentors:
