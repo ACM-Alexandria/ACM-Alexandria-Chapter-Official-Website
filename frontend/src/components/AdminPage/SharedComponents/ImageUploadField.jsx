@@ -1,38 +1,12 @@
-import { useId, useRef, useState } from "react";
+import { useId } from "react";
 import { FiLoader, FiTrash2, FiUploadCloud } from "react-icons/fi";
-import { uploadImage } from "../../../services/adminService";
+import useImageUpload from "../../../hooks/useImageUpload";
 import { iconButtonDangerClass } from "./adminStyles";
 
 const ImageUploadField = ({ label = "Image", value, onChange, disabled = false, uploading, onUploadingChange }) => {
-  const [error, setError] = useState("");
-  const inFlight = useRef(false);
   const id = useId();
   const busy = disabled || uploading;
-
-  const upload = async (file) => {
-    if (!file || busy || inFlight.current) return;
-    setError("");
-    if (!file.type.startsWith("image/")) {
-      setError("Choose an image file.");
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setError("Choose an image no larger than 5 MB.");
-      return;
-    }
-    inFlight.current = true;
-    onUploadingChange(true);
-    try {
-      const data = await uploadImage(file);
-      if (!data.url) throw new Error("The upload did not return an image. Please try again.");
-      onChange(data.url);
-    } catch (failure) {
-      setError(failure.message || failure.error || "Failed to upload image. Please try again.");
-    } finally {
-      inFlight.current = false;
-      onUploadingChange(false);
-    }
-  };
+  const { upload, error, setError } = useImageUpload({ onUploaded: onChange, onUploadingChange, disabled: busy });
 
   return (
     <div>

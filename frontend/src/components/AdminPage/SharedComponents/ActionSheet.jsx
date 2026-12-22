@@ -31,7 +31,7 @@ const ActionSheet = ({ open, onClose, title, subtitle, actions }) => {
         role="dialog"
         aria-modal="true"
         aria-label={title ? `Actions for ${title}` : "Actions"}
-        className="relative w-full max-h-[85dvh] flex flex-col rounded-t-2xl border-t border-slate-200 dark:border-ocean-800 bg-white dark:bg-ocean-890 shadow-2xl animate-[sheetUp_0.25s_ease-out] motion-reduce:animate-none"
+        className="relative w-full max-h-[85dvh] flex flex-col text-left rounded-t-2xl border-t border-slate-200 dark:border-ocean-800 bg-white dark:bg-ocean-890 shadow-2xl animate-[sheetUp_0.25s_ease-out] motion-reduce:animate-none"
       >
         <div className="px-5 pt-4 pb-3 flex items-start justify-between gap-4 border-b border-slate-200 dark:border-ocean-800">
           <div className="min-w-0">
