@@ -128,6 +128,7 @@ const SiteFooter = ({ social, links = [], showPartners = false }) => {
 
         <div className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-5 sm:pt-6 sm:mt-12 text-xs text-ocean-145/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Alexandria University ACM Student Chapter</p>
+          <Link to="/privacy" className="font-medium text-ocean-145 transition-colors hover:text-white max-sm:-my-2 max-sm:py-2">Privacy policy</Link>
         </div>
       </div>
 

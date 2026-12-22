@@ -400,6 +400,11 @@ const RegisterForm = () => {
       {/* Google Sign In Button Container */}
       <div id="google-signup-btn" className="w-full flex justify-center mt-2" />
 
+      <p className="mt-5 text-center text-xs leading-relaxed text-slate-600 dark:text-ocean-239">
+        See how we use your details in our{" "}
+        <Link to="/privacy" className="font-semibold text-ocean-676 underline underline-offset-2 dark:text-ocean-316">privacy policy</Link>.
+      </p>
+
       {/* Footer Links */}
       <div className="mt-5 flex flex-col items-center gap-2.5 text-center">
         <p className="text-sm text-slate-500 dark:text-slate-300">

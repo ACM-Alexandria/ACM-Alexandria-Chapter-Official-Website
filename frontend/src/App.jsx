@@ -14,6 +14,7 @@ import AdminProtectedRoute from "./components/auth/AdminProtectedRoute";
 import EmailConfirmationPage from "./pages/EmailConfirmationPage";
 import RulesPage from "./pages/RulesPage";
 import BoardsPage from "./pages/BoardsPage";
+import PrivacyPage from "./pages/PrivacyPage";
 import FAQPage from "./pages/FAQPage";
 import BadgePage from "./pages/BadgePage";
 import EventPage from "./pages/EventPage";
@@ -47,6 +48,7 @@ function App() {
         <Route path="/rules" element={<RulesPage />} />
         <Route path="/boards" element={<BoardsPage />} />
         <Route path="/faq" element={<FAQPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/badges/:publicId" element={<BadgePage />} />
         <Route path="/email-confirmation/:token" element={<EmailConfirmationPage />} />
         <Route

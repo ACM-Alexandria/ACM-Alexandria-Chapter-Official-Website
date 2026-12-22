@@ -61,6 +61,11 @@ export const pageMeta = {
     title: "Frequently asked questions",
     description: "Answers to common questions about joining the Alexandria University ACM Student Chapter, registering for events and programs, committees and points.",
   },
+  privacy: {
+    path: "/privacy",
+    title: "Privacy policy",
+    description: "What the Alexandria University ACM Student Chapter keeps about you, why, who can see it, and how to change or delete it.",
+  },
   // A member's badge page is meant for the links they share (LinkedIn reads the backend's share page), not for
   // search results that list students by name.
   badge: {
