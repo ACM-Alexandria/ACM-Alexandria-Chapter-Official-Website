@@ -4,7 +4,7 @@ import { pharosFlame, pharosFlameCore, pharosLevels, pharosViewBox, pharosWindow
 // The lighthouse from the chapter logo. All three inputs are 0..1 and accept numbers or CSS expressions such as
 // "var(--build)". `plan` draws a thin blueprint outline of the whole tower. `build` then fills the tiers from
 // the ground up, each tier rising behind a bright scan line. `light` turns the logo's blue flame into a warm
-// burning one and lights the windows.
+// burning one and lights the windows. With `night` the unlit tower is really dark: no blue flame, dark windows.
 const level = (build, k) => `clamp(0, calc(${build} * 4 - ${k}), 1)`;
 
 const bounds = pharosLevels.map((parts) => {
@@ -18,7 +18,7 @@ const windowShape = (w) => (w.arch
   ? `M${w.x} ${w.y + w.h} V${w.y + w.w / 2} A${w.w / 2} ${w.w / 2} 0 0 1 ${w.x + w.w} ${w.y + w.w / 2} V${w.y + w.h} Z`
   : `M${w.x} ${w.y} h${w.w} v${w.h} h${-w.w} Z`);
 
-const Pharos = ({ build = 1, light = 1, plan = 0, className = "", tower = "var(--color-ocean-525)", shade = "var(--color-ocean-659)" }) => {
+const Pharos = ({ build = 1, light = 1, plan = 0, night = false, className = "", tower = "var(--color-ocean-525)", shade = "var(--color-ocean-659)" }) => {
   const glowId = `pharos-glow-${useId().replace(/:/g, "")}`;
   const top = level(build, pharosLevels.length - 1);
   return (
@@ -54,7 +54,7 @@ const Pharos = ({ build = 1, light = 1, plan = 0, className = "", tower = "var(-
               ))}
               {pharosWindows.filter((w) => w.level === k).map((w, i) => (
                 <g key={`w${i}`}>
-                  <path d={windowShape(w)} fill="var(--color-ocean-78)" />
+                  <path d={windowShape(w)} fill={night ? "var(--color-ocean-808)" : "var(--color-ocean-78)"} />
                   <path d={windowShape(w)} fill="var(--color-gold-261)" style={{ opacity: light }} />
                 </g>
               ))}
@@ -77,10 +77,10 @@ const Pharos = ({ build = 1, light = 1, plan = 0, className = "", tower = "var(-
         );
       })}
 
-      <g style={{ opacity: `calc(${top} * (1 - ${light}))` }}>
+      {!night && <g style={{ opacity: `calc(${top} * (1 - ${light}))` }}>
         <path d={pharosFlame} fill="var(--color-ocean-461)" />
         <path d={pharosFlameCore} fill="var(--color-ocean-614)" />
-      </g>
+      </g>}
       <g style={{ opacity: light, transformBox: "fill-box", transformOrigin: "50% 100%", transform: `scale(calc(0.6 + 0.4 * ${light}))`, animation: "hp-flicker 2.4s ease-in-out infinite" }}>
         <path d={pharosFlame} fill="var(--color-gold-329)" />
         <path d={pharosFlameCore} fill="var(--color-gold-100)" />

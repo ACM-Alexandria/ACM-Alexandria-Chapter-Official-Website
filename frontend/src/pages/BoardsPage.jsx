@@ -14,6 +14,8 @@ import { formatBoardSeason } from "../utils/boardSeasons";
 import TeamTree, { TreeRoot } from "../components/Home/sections/TeamTree";
 import { muted, secondaryButton, skeleton } from "../components/ui/uiStyles";
 import usePageMeta from "../hooks/usePageMeta";
+import { usePhone } from "../hooks/usePhone";
+import PhoneTeams from "../components/Home/sections/PhoneTeams";
 
 const toPortrait = (member) => ({ name: member.userName, role: member.role, image: member.profileImageUrl, linkedin: member.linkedinUrl });
 
@@ -24,6 +26,7 @@ const toTeam = (team) => ({ id: team.id, name: team.name, image: team.logoUrl, d
 // lives in the URL (?season=2026) so a past board can be shared.
 const BoardsPage = () => {
   usePageMeta("boards");
+  const phone = usePhone();
   const [params, setParams] = useSearchParams();
   const requested = params.get("season");
   const [seasons, setSeasons] = useState(null);
@@ -96,7 +99,7 @@ const BoardsPage = () => {
         </div>
       </PageHero>
 
-      <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 sm:py-20" aria-busy={loading}>
+      <div className="mx-auto max-w-[1280px] px-5 pb-12 pt-7 sm:px-8 sm:py-20" aria-busy={loading}>
         {loading ? (
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
             {[0, 1, 2, 3].map((i) => <div key={i} className={`aspect-[4/5] rounded-[1.75rem] ${skeleton}`} />)}
@@ -106,10 +109,15 @@ const BoardsPage = () => {
             <button type="button" onClick={() => setRetry((value) => value + 1)} className={secondaryButton}><FiRefreshCw className="h-4 w-4" aria-hidden="true" />Try again</button>
           </EmptyState>
         ) : boards && (
-          <div key={selected} className="space-y-20">
+          <div key={selected} className="space-y-10 sm:space-y-20">
             <section aria-labelledby="high-board-heading">
               <h2 id="high-board-heading" className="sr-only">High board</h2>
-              {boards.highBoard.length ? (
+              {boards.highBoard.length ? phone ? (
+                <>
+                  <p className="mb-3 text-xl font-semibold tracking-tight text-slate-900 dark:text-white" aria-hidden="true">High board</p>
+                  <ul className="grid grid-cols-2 gap-2.5">{boards.highBoard.map(toPortrait).map((member) => <li key={member.name}><Portrait member={member} aspect="aspect-[4/5]" /></li>)}</ul>
+                </>
+              ) : (
                 <OrgTree
                   members={boards.highBoard.map(toPortrait)}
                   root={<TreeRoot title="High board" subtitle={`${formatBoardSeason(selected)} season${isCurrent ? " (current)" : ""}`} />}
@@ -117,7 +125,13 @@ const BoardsPage = () => {
                 />
               ) : <EmptyState icon={FiUsers} title="No high board listed" text="There's no high board recorded for this season." />}
             </section>
-            {[["Committees", boards.committees], ["Clubs", boards.clubs]].filter(([, groups]) => groups.length > 0).map(([label, groups]) => (
+            {phone && [["Committees", boards.committees], ["Clubs", boards.clubs]].map(([title, items]) => items.length > 0 && (
+              <section key={title} aria-label={title}>
+                <h2 className="mb-3 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">{title}</h2>
+                <PhoneTeams label={title} teams={items.map(toTeam)} actions={false} />
+              </section>
+            ))}
+            {!phone && [["Committees", boards.committees], ["Clubs", boards.clubs]].filter(([, groups]) => groups.length > 0).map(([label, groups]) => (
               <section key={label} aria-labelledby={`${label}-heading`}>
                 <Reveal className="mb-8">
                   <h2 id={`${label}-heading`} className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">{label}</h2>

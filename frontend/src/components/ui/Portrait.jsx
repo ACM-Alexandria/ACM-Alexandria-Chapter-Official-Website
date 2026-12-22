@@ -4,7 +4,7 @@ import Avatar from "./Avatar";
 // A tall photo card with the name and role laid over the bottom of the photo, and a LinkedIn button when the
 // member has one. The caption sizes itself to the card's own width, so small cards in a row stay readable.
 const Portrait = ({ member, aspect = "aspect-[3/4]" }) => (
-  <figure className={`@container group relative overflow-hidden rounded-3xl bg-ocean-67 dark:bg-ocean-808 ${aspect}`}>
+  <figure className={`@container group relative overflow-hidden rounded-[1.25rem] sm:rounded-3xl bg-ocean-67 dark:bg-ocean-808 ${aspect}`}>
     {member.image
       ? <img src={member.image} alt={member.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
       : <Avatar name={member.name} className="h-full w-full rounded-none text-4xl" />}

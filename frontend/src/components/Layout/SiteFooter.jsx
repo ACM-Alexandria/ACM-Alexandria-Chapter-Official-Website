@@ -15,7 +15,7 @@ const linkClass = "text-sm text-ocean-145 transition-colors hover:text-white";
 const heading = "text-sm font-semibold text-white";
 
 // The chapter's logo, email and social links on the deep blue, then the section links, resources, and the
-// newsletter. Keeps every action of the previous footer: news subscription, "Help us grow", and suggestions
+// newsletter (phones leave the section links out: the tab bar and its menu have them). Keeps every action of the previous footer: news subscription, "Help us grow", and suggestions
 // and complaints for members. `links` are [href, label] pairs ("#id" on this page or "/path"). Without a
 // `social` list it loads the chapter's social links itself.
 const SiteFooter = ({ social, links = [], showPartners = false }) => {
@@ -71,12 +71,12 @@ const SiteFooter = ({ social, links = [], showPartners = false }) => {
 
   return (
     <footer id="footer" className="bg-ocean-794 text-ocean-145 dark:bg-ocean-910">
-      <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 sm:py-14">
-        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 sm:py-14">
+        <div className="flex flex-col gap-5 sm:gap-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white"><img src={logo} alt="" className="h-9 w-9 object-contain" /></span>
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white sm:h-12 sm:w-12"><img src={logo} alt="" className="h-8 w-8 sm:h-9 sm:w-9 object-contain" /></span>
             <div>
-              <p className="text-lg font-semibold text-white">ACM Alexandria</p>
+              <p className="text-[17px] font-semibold text-white sm:text-lg">ACM Alexandria</p>
               <a href={`mailto:${email}`} className="mt-0.5 inline-flex items-center gap-1.5 text-sm hover:text-white"><FiMail className="h-4 w-4" aria-hidden="true" />{email}</a>
             </div>
           </div>
@@ -96,9 +96,9 @@ const SiteFooter = ({ social, links = [], showPartners = false }) => {
           )}
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-10 sm:mt-12 sm:pt-12 lg:grid-cols-[1fr_1fr_1.3fr]">
+        <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-white/10 pt-7 sm:mt-12 sm:gap-y-10 sm:pt-12 lg:grid-cols-[1fr_1fr_1.3fr]">
           {links.length > 0 && (
-            <nav aria-label="Footer">
+            <nav aria-label="Footer" className="max-sm:hidden">
               <p className={heading}>Explore</p>
               <ul className="mt-4 grid gap-3">
                 {links.map(([href, label]) => <li key={href}>{href.startsWith("#") ? <a href={href} className={linkClass}>{label}</a> : <Link to={href} className={linkClass}>{label}</Link>}</li>)}
@@ -106,9 +106,9 @@ const SiteFooter = ({ social, links = [], showPartners = false }) => {
               </ul>
             </nav>
           )}
-          <div>
+          <div className="max-sm:col-span-2">
             <p className={heading}>Resources</p>
-            <ul className="mt-4 grid gap-3">
+            <ul className="mt-2 grid max-sm:grid-cols-2 max-sm:gap-x-6 max-sm:[&_a]:flex max-sm:[&_a]:min-h-11 max-sm:[&_a]:items-center max-sm:[&_button]:min-h-11 sm:mt-4 sm:gap-3">
               <li><Link to="/register" className={linkClass}>Join the community</Link></li>
               {showPartners && <li><a href="#partners" className={linkClass}>Partners</a></li>}
               <li><Link to="/rules" className={linkClass}>Rules</Link></li>
@@ -117,16 +117,16 @@ const SiteFooter = ({ social, links = [], showPartners = false }) => {
               {canSubmitFeedback && <li><button type="button" onClick={() => setFeedbackOpen(true)} className={linkClass}>Suggestions and complaints</button></li>}
             </ul>
           </div>
-          <div className="col-span-2 rounded-3xl bg-white/5 p-5 ring-1 ring-white/10 sm:p-6 lg:col-span-1">
+          <div className="col-span-2 rounded-[1.25rem] bg-white/5 p-4 sm:rounded-3xl ring-1 ring-white/10 sm:p-6 lg:col-span-1">
             <p className={heading}>Newsletter</p>
             <p className="mt-2 text-sm leading-relaxed">Get the chapter's news and upcoming events in your inbox.</p>
-            <button type="button" onClick={askNews} disabled={busy} className={`mt-5 inline-flex h-11 items-center justify-center rounded-xl px-5 text-sm font-semibold transition-colors disabled:opacity-60 ${subscribed ? "text-white ring-1 ring-white/25 hover:bg-white/10" : "bg-white text-ocean-676 hover:bg-ocean-67"}`}>
+            <button type="button" onClick={askNews} disabled={busy} className={`mt-4 inline-flex h-11 items-center max-sm:w-full justify-center rounded-xl px-5 text-sm font-semibold transition-colors disabled:opacity-60 ${subscribed ? "text-white ring-1 ring-white/25 hover:bg-white/10" : "bg-white text-ocean-676 hover:bg-ocean-67"}`}>
               {busy ? "One moment…" : subscribed ? "Unsubscribe from news" : "Subscribe to news"}
             </button>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 sm:mt-12 text-xs text-ocean-145/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-5 sm:pt-6 sm:mt-12 text-xs text-ocean-145/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} ACM Alexandria Student Chapter</p>
         </div>
       </div>

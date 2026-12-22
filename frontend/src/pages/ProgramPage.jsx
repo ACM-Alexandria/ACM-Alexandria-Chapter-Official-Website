@@ -14,7 +14,6 @@ import { idFromSlug, programPath } from "../utils/slug";
 import { summary } from "../utils/format";
 import { organizationRef, siteUrl, venue } from "../seo/pageMeta";
 import DetailPage, { DetailSection } from "../components/details/DetailPage";
-import { InfoTile } from "../components/ui/SidePanel";
 import RegistrationAction from "../components/ui/RegistrationAction";
 import RegistrationModal from "../components/registration/RegistrationModal";
 import RegistrationCancellationModal from "../components/registration/RegistrationCancellationModal";
@@ -95,19 +94,18 @@ const ProgramPage = () => {
         lead={lead}
         image={program?.imageUrl}
         back={{ to: "/programs", label: "All programs" }}
-        aside={ready && (
-          <>
-            {dates && <InfoTile icon={FiCalendar} label="Dates">{dates}</InfoTile>}
-            {program.time && <InfoTile icon={FiClock} label="Weekly time">{program.time}</InfoTile>}
-            <div className="pt-2">
-              <RegistrationAction
-                status={actionStatus}
-                labels={{ open: "Register for this program", registered: "You're registered" }}
-                onOpen={() => (isAuthenticated ? setRegistering(true) : goToLogin(navigate, "register", 1))}
-                onCancel={() => { status.setCancelError(""); setConfirmCancel(true); }}
-              />
-            </div>
-          </>
+        facts={ready ? [
+          dates && { icon: FiCalendar, label: "Dates", value: dates },
+          program.time && { icon: FiClock, label: "Weekly time", value: program.time },
+        ].filter(Boolean) : []}
+        actionPinned={ready && ["open", "checking"].includes(actionStatus)}
+        action={ready && (
+          <RegistrationAction
+            status={actionStatus}
+            labels={{ open: "Register for this program", registered: "You're registered" }}
+            onOpen={() => (isAuthenticated ? setRegistering(true) : goToLogin(navigate, "register", 1))}
+            onCancel={() => { status.setCancelError(""); setConfirmCancel(true); }}
+          />
         )}
       >
         {ready && (

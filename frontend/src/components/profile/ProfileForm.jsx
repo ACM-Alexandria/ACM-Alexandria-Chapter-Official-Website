@@ -4,7 +4,7 @@ import Avatar from "../ui/Avatar";
 import { field, fieldLabel, muted, primaryButton, secondaryButton } from "../ui/uiStyles";
 import { canShowPhoto } from "../UserProfile/profileUtils";
 
-const BATCHES = ["2024", "2025", "2026", "2027", "2028", "2028++", "2029", "2030"];
+import { BATCHES } from "../../constants/batches";
 
 const Field = ({ label, htmlFor, hint, className = "", children }) => (
   <div className={`flex flex-col gap-1.5 ${className}`}>

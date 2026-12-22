@@ -8,6 +8,9 @@ import LogoutConfirmModal from "../auth/LogoutConfirmModal";
 import useScrollLock from "../../hooks/useScrollLock";
 import HRFolderIcon from "../icons/HRFolderIcon";
 import { switchTheme } from "../../utils/themeTransition";
+import { useHideOnScroll } from "../../hooks/useHideOnScroll";
+import { usePhone } from "../../hooks/usePhone";
+import PhoneTabs from "./PhoneTabs";
 
 // Light unless the visitor picked dark mode before (a new device opens in light mode).
 const prefersDark = () => localStorage.getItem("theme") === "dark";
@@ -22,11 +25,12 @@ const NavItem = ({ href, className, activeClassName = "", onClick, children }) =
 
 // Full-width and transparent over the hero; once the page has scrolled half a screen it shrinks into a
 // floating, rounded bar (the acmuobd.com navbar). Every change is a 300ms transition. It also carries the
-// theme switch and the account menu, and below `lg` a menu button opens a panel with the links. On phones, where the
-// header has no room for the theme switch and account menu, the panel also holds your account links and the switch.
+// theme switch and the account menu, and on tablets a menu button opens a panel with the links. On phones it is a slim
+// full-width bar that slides away while you scroll down, and the links live in the tab bar at the bottom (PhoneTabs;
+// `phoneTabs={false}` leaves that bar out for a page with its own bottom bar).
 // `links` are [href, label] pairs; on pages other than home the logo links back home. `solid` keeps the floating
 // bar from the start, for pages that begin on a light background instead of a PageHero.
-const IslandNav = ({ links, home = true, solid: alwaysSolid = false }) => {
+const IslandNav = ({ links, home = true, solid: alwaysSolid = false, phoneTabs = true }) => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -36,6 +40,8 @@ const IslandNav = ({ links, home = true, solid: alwaysSolid = false }) => {
   const navigate = useNavigate();
   const { isAuthenticated, isLoading, logout, user } = useAuth();
   const solid = alwaysSolid || scrolled || menuOpen;
+  const tucked = useHideOnScroll();
+  const phone = usePhone();
 
   const showAdminLink = ["SUPER_ADMIN", "ACM_HIGH_BOARD", "ACM_COMMITTEE_BOARD", "ACM_CLUB_BOARD"].includes(user?.role);
   const showHRLink = user?.role === "ACM_MEMBER" && user?.committeeName === "HR Committee";
@@ -47,11 +53,12 @@ const IslandNav = ({ links, home = true, solid: alwaysSolid = false }) => {
 
   useEffect(() => {
     // Home waits for half a screen (its hero is a whole pinned scene); shorter page headers switch sooner.
-    const onScroll = () => setScrolled(window.scrollY > (home ? window.innerHeight * 0.5 : 120));
+    // On phones the bar comes back while scrolling up, often over the hero's text, so there it turns solid sooner.
+    const onScroll = () => setScrolled(window.scrollY > (home && !phone ? window.innerHeight * 0.5 : 120));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [home]);
+  }, [home, phone]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -88,21 +95,21 @@ const IslandNav = ({ links, home = true, solid: alwaysSolid = false }) => {
     navigate(to);
   };
 
-  const iconButton = `flex h-10 w-10 items-center justify-center rounded-full transition-colors ${solid ? "text-slate-600 hover:bg-ocean-31 dark:text-ocean-239 dark:hover:bg-white/5" : "text-white hover:bg-white/10"}`;
+  const iconButton = `h-10 w-10 items-center justify-center rounded-full transition-colors ${solid ? "text-slate-600 hover:bg-ocean-31 dark:text-ocean-239 dark:hover:bg-white/5" : "text-white hover:bg-white/10"}`;
   const menuItem = "flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-ocean-31 dark:text-slate-200 dark:hover:bg-white/5";
 
   return (
     <>
-      <header ref={headerRef} className={`fixed inset-x-0 top-0 z-40 flex flex-col items-center px-3 transition-[padding] duration-300 ease-out ${solid ? "pt-2.5" : "pt-0"}`}>
+      <header ref={headerRef} className={`fixed inset-x-0 top-0 z-40 flex flex-col items-center transition-[padding,translate] duration-300 ease-out max-sm:pt-0 max-sm:focus-within:translate-y-0 sm:px-3 ${solid ? "pt-2.5" : "pt-0"} ${tucked ? "max-sm:-translate-y-full" : ""}`}>
         <div
           className={`flex w-full items-center justify-between gap-4 transition-all duration-300 ease-out sm:gap-6 ${solid
-            ? "h-[60px] max-w-[1080px] rounded-full bg-white/95 pl-2.5 pr-2.5 text-slate-900 shadow-[0_14px_40px_-18px_color-mix(in_srgb,var(--color-ocean-910)_50%,transparent)] ring-1 ring-black/5 backdrop-blur-md dark:bg-ocean-871/95 dark:text-white dark:ring-white/10"
-            : "h-[76px] max-w-[1280px] rounded-none bg-transparent px-2 text-white sm:px-5"}`}
+            ? "h-14 max-w-[1080px] bg-white/95 px-4 text-slate-900 max-sm:border-b max-sm:border-ocean-106 max-sm:!shadow-none max-sm:!ring-0 sm:h-[60px] sm:rounded-full sm:px-2.5 dark:max-sm:border-white/10 shadow-[0_14px_40px_-18px_color-mix(in_srgb,var(--color-ocean-910)_50%,transparent)] ring-1 ring-black/5 backdrop-blur-md dark:bg-ocean-871/95 dark:text-white dark:ring-white/10"
+            : "h-14 max-w-[1280px] rounded-none bg-transparent px-4 text-white sm:h-[76px] sm:px-5"}`}
         >
-          <NavItem href={home ? "#top" : "/"} className="flex items-center gap-3 whitespace-nowrap">
+          <NavItem href={home ? "#top" : "/"} className="flex items-center gap-2.5 whitespace-nowrap sm:gap-3">
             {/* The logo on its own, with no circle but a white outline. */}
-            <img src={logo} alt="" className={`w-auto shrink-0 transition-all duration-300 ${solid ? "h-10" : "h-12"}`} />
-            <span className="text-base font-semibold">ACM Alexandria</span>
+            <img src={logo} alt="" className={`w-auto shrink-0 transition-all duration-300 max-sm:h-8 ${solid ? "h-10" : "h-12"}`} />
+            <span className="text-[15px] font-semibold sm:text-base">ACM Alexandria</span>
           </NavItem>
           <nav aria-label="Sections" className={`hidden gap-1 rounded-full p-1 text-sm font-medium lg:flex ${solid ? "bg-ocean-31 dark:bg-white/5" : "bg-white/10 ring-1 ring-white/15 backdrop-blur-md"}`}>
             {links.map(([href, label]) => (
@@ -149,44 +156,34 @@ const IslandNav = ({ links, home = true, solid: alwaysSolid = false }) => {
                 </Link>
               </>
             )}
-            <button type="button" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-controls="home-menu" aria-label={menuOpen ? "Close menu" : "Open menu"} className={`lg:hidden ${iconButton}`}>
+            <button type="button" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen} aria-controls="home-menu" aria-label={menuOpen ? "Close menu" : "Open menu"} className={`hidden sm:flex lg:hidden ${iconButton}`}>
               {menuOpen ? <FiX className="h-5 w-5" aria-hidden="true" /> : <FiMenu className="h-5 w-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
 
         {menuOpen && (
-          <div id="home-menu" className="mt-2 max-h-[calc(100svh-5.5rem)] w-full max-w-[1080px] overflow-y-auto rounded-2xl bg-white p-3 text-slate-900 shadow-[0_24px_60px_-24px_color-mix(in_srgb,var(--color-ocean-910)_55%,transparent)] ring-1 ring-black/5 lg:hidden dark:bg-ocean-871 dark:text-white dark:ring-white/10" style={{ animation: "hp-rise 0.25s ease-out both" }}>
+          <div id="home-menu" className="mt-2 max-h-[calc(100svh-5.5rem)] w-full max-w-[1080px] overflow-y-auto rounded-2xl bg-white p-3 max-sm:hidden text-slate-900 shadow-[0_24px_60px_-24px_color-mix(in_srgb,var(--color-ocean-910)_55%,transparent)] ring-1 ring-black/5 lg:hidden dark:bg-ocean-871 dark:text-white dark:ring-white/10" style={{ animation: "hp-rise 0.25s ease-out both" }}>
             <nav aria-label="Sections" className="grid gap-1">
               {links.map(([href, label]) => (
                 <NavItem key={href} href={href} onClick={() => setMenuOpen(false)} activeClassName="bg-ocean-31 !text-ocean-676 dark:bg-white/5 dark:!text-white" className="rounded-xl px-4 py-3 text-base font-semibold text-slate-700 transition-colors hover:bg-ocean-31 hover:text-ocean-676 dark:text-slate-200 dark:hover:bg-white/5 dark:hover:text-white">{label}</NavItem>
               ))}
             </nav>
-            {!isLoading && isAuthenticated && (
-              <div className="mt-3 border-t border-ocean-69 pt-3 sm:hidden dark:border-white/10">
-                {accountLinks.map(({ to, label, icon }) => (
-                  <button key={to} type="button" onClick={() => go(to)} className={menuItem}>{icon}{label}</button>
-                ))}
-                <button type="button" onClick={() => { setMenuOpen(false); setLogoutOpen(true); }} className={`${menuItem} text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40`}>
-                  <HiOutlineArrowRightOnRectangle className="h-5 w-5" />Log out
-                </button>
-              </div>
-            )}
-            {!isLoading && !isAuthenticated && (
-              <div className="mt-3 grid grid-cols-2 gap-2 sm:hidden">
-                <Link to="/login" onClick={() => setMenuOpen(false)} className="flex h-11 items-center justify-center rounded-xl text-sm font-semibold text-ocean-676 ring-1 ring-ocean-106 dark:text-ocean-222 dark:ring-white/15">Sign in</Link>
-                <Link to="/register" onClick={() => setMenuOpen(false)} className="flex h-11 items-center justify-center rounded-xl bg-ocean-676 text-sm font-semibold text-white dark:bg-ocean-461 dark:text-ocean-910">Join us</Link>
-              </div>
-            )}
-            <div className="mt-3 border-t border-ocean-69 pt-3 sm:hidden dark:border-white/10">
-              <button type="button" onClick={(event) => switchTheme(event, !dark, () => setDark(!dark))} className={menuItem}>
-                {dark ? <FiSun className="h-5 w-5 text-slate-500 dark:text-ocean-316" aria-hidden="true" /> : <FiMoon className="h-5 w-5 text-slate-500" aria-hidden="true" />}
-                {dark ? "Light mode" : "Dark mode"}
-              </button>
-            </div>
           </div>
         )}
       </header>
+
+      <PhoneTabs
+        links={links}
+        hidden={!phoneTabs}
+        user={user}
+        isAuthenticated={isAuthenticated}
+        isLoading={isLoading}
+        accountLinks={accountLinks}
+        onLogout={() => setLogoutOpen(true)}
+        dark={dark}
+        onToggleTheme={(event) => switchTheme(event, !dark, () => setDark(!dark))}
+      />
 
       <LogoutConfirmModal
         open={logoutOpen}

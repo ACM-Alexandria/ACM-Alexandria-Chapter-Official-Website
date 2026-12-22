@@ -17,7 +17,7 @@ const RadioPage = () => {
   return (
     <SiteLayout>
       <PageHero eyebrow="ACM Radio" title="Conversations about tech and student life" text="Members, guests, and alumni on tech and student life. Pick a season to see its episodes." />
-      <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-[1280px] px-5 pb-12 pt-6 sm:px-8 sm:py-20">
         {list.loading ? (
           <div className="grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4">
             {Array.from({ length: 4 }, (_, i) => <div key={i} className={`aspect-[4/5] rounded-3xl ${skeleton}`} />)}
@@ -28,7 +28,7 @@ const RadioPage = () => {
           <EmptyState icon={FiMic} title="No seasons yet" text="The first season of ACM Radio is on its way." />
         ) : (
           <>
-            <div className="grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
               {list.items.map((season, i) => {
                 const count = season.episodes?.length || 0;
                 return <MediaCard key={season.id} index={i} square image={season.imageUrl} meta={`${count} ${count === 1 ? "episode" : "episodes"}`} title={`Season ${season.seasonNumber}`} to={`/radio/seasons/${season.id}`} />;

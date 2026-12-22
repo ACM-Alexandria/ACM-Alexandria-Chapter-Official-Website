@@ -3,7 +3,7 @@ import { DialogBody, DialogFooter, DialogHeader } from "../ui/Dialog";
 import { registrationCopy } from "./registrationCopy";
 import { errorBox, field, fieldLabel, muted, primaryButton, secondaryButton } from "../ui/uiStyles";
 
-const batches = ["2024", "2025", "2026", "2027", "2028", "2028++", "2029", "2030"];
+import { BATCHES } from "../../constants/batches";
 const departments = [["CSED", "Computer and Systems (CSED)"], ["CCE", "Computer and Communications (CCE)"], ["OTHER", "Other"]];
 
 const Select = ({ id, name, value, onChange, required, disabled, placeholder, options }) => (
@@ -53,7 +53,7 @@ const ProfileGatewayModal = ({ onClose, type, entityName, profileForm, onInputCh
               <div className="mt-5 grid gap-5 border-t border-ocean-106 pt-5 sm:grid-cols-2 dark:border-white/10" style={{ animation: "hp-fade 0.3s ease both" }}>
                 <div className="space-y-2">
                   <label htmlFor="profile-batch" className={`block ${fieldLabel}`}>Batch <span className="text-red-500" aria-hidden="true">*</span></label>
-                  <Select id="profile-batch" name="batch" value={profileForm.batch} onChange={onInputChange} required disabled={submitting} placeholder="Choose your batch" options={batches.map((b) => [b, b])} />
+                  <Select id="profile-batch" name="batch" value={profileForm.batch} onChange={onInputChange} required disabled={submitting} placeholder="Choose your batch" options={BATCHES.map((b) => [b, b])} />
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="profile-department" className={`block ${fieldLabel}`}>Department <span className="text-red-500" aria-hidden="true">*</span></label>

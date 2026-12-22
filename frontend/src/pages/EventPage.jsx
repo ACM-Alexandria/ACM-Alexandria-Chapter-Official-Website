@@ -6,16 +6,16 @@ import { fetchEventById } from "../services/homePageService";
 import { cancelEventRegistration, checkEventRegistrationStatus } from "../services/registrationService";
 import useDetails from "../hooks/useDetails";
 import usePageMeta from "../hooks/usePageMeta";
+import { usePhone } from "../hooks/usePhone";
 import useStructuredData from "../hooks/useStructuredData";
 import useOpenFromQuery from "../hooks/useOpenFromQuery";
 import useRegistrationStatus from "../hooks/useRegistrationStatus";
 import { goToLogin } from "../utils/loginRedirect";
 import { eventPath, idFromSlug } from "../utils/slug";
-import { isEventPast, summary } from "../utils/format";
+import { isEventPast, placeName, summary } from "../utils/format";
 import { organizationRef, siteUrl, venue } from "../seo/pageMeta";
 import DetailPage, { DetailSection } from "../components/details/DetailPage";
 import EventReviews from "../components/details/EventReviews";
-import { InfoTile } from "../components/ui/SidePanel";
 import RegistrationAction from "../components/ui/RegistrationAction";
 import Lightbox from "../components/ui/Lightbox";
 import RegistrationModal from "../components/registration/RegistrationModal";
@@ -56,6 +56,7 @@ const eventSchema = (event, url) => ({
 const EventPage = () => {
   const { slug } = useParams();
   const id = idFromSlug(slug);
+  const phone = usePhone();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { isAuthenticated } = useAuth();
@@ -94,7 +95,9 @@ const EventPage = () => {
   useStructuredData(ready && start ? eventSchema(event, `${siteUrl}${canonical}`) : null);
 
   const photos = event?.attachedImages || [];
-  const lead = start ? start.toLocaleDateString("en-US", dateFormat) + (event.location ? ` · ${event.location}` : "") : "Date to be announced";
+  const lead = start ? start.toLocaleDateString("en-US", dateFormat) + (event.location ? ` · ${placeName(event.location)}` : "") : "Date to be announced";
+  // Phones show the facts without their labels, so an unknown one has to say what it is.
+  const unknown = (what) => (phone ? `${what} to be announced` : "To be announced");
   const toLogin = () => navigate("/login", { state: { from: pathname } });
 
   return (
@@ -107,23 +110,19 @@ const EventPage = () => {
         lead={lead}
         image={event?.imageUrl}
         back={{ to: "/events", label: "All events" }}
-        aside={ready && (
-          <>
-            <InfoTile icon={FiCalendar} label="Date">
-              {start ? start.toLocaleDateString("en-US", dateFormat) : "To be announced"}
-              {endsOtherDay && <> to {new Date(event.endTime).toLocaleDateString("en-US", dateFormat)}</>}
-            </InfoTile>
-            {start && <InfoTile icon={FiClock} label="Time">{timeRange(event.eventTime, event.endTime)}</InfoTile>}
-            <InfoTile icon={FiMapPin} label="Location">{event.location || "To be announced"}</InfoTile>
-            <div className="pt-2">
-              <RegistrationAction
-                status={actionStatus}
-                labels={{ ended: "This event has ended", open: "Register for this event", registered: "You're registered" }}
-                onOpen={() => (isAuthenticated ? setRegistering(true) : goToLogin(navigate, "register", 1))}
-                onCancel={() => { status.setCancelError(""); setConfirmCancel(true); }}
-              />
-            </div>
-          </>
+        facts={ready ? [
+          { icon: FiCalendar, label: "Date", value: <>{start ? start.toLocaleDateString("en-US", dateFormat) : unknown("Date")}{endsOtherDay && <> to {new Date(event.endTime).toLocaleDateString("en-US", dateFormat)}</>}</> },
+          start && { icon: FiClock, label: "Time", value: timeRange(event.eventTime, event.endTime) },
+          { icon: FiMapPin, label: "Location", value: placeName(event.location) || unknown("Location") },
+        ].filter(Boolean) : []}
+        actionPinned={ready && ["open", "checking"].includes(actionStatus)}
+        action={ready && !(phone && isPast) && (
+          <RegistrationAction
+            status={actionStatus}
+            labels={{ ended: "This event has ended", open: "Register for this event", registered: "You're registered" }}
+            onOpen={() => (isAuthenticated ? setRegistering(true) : goToLogin(navigate, "register", 1))}
+            onCancel={() => { status.setCancelError(""); setConfirmCancel(true); }}
+          />
         )}
       >
         {ready && (
