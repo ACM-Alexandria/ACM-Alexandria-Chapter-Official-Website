@@ -1,5 +1,6 @@
 package com.acm.acmwebsite.feature.controller;
 
+import com.acm.acmwebsite.feature.dto.HighBoardDto;
 import com.acm.acmwebsite.feature.entity.HighBoard;
 import com.acm.acmwebsite.feature.service.HighBoardService;
 import jakarta.persistence.EntityNotFoundException;
@@ -21,8 +22,8 @@ public class HighBoardController {
   }
 
   @GetMapping
-  public List<HighBoard> getHighBoard() {
-    return highBoardService.getHighBoard();
+  public List<HighBoardDto> getHighBoard() {
+    return highBoardService.getHighBoard().stream().map(HighBoardDto::from).toList();
   }
 
   @PostMapping("/members")
@@ -30,7 +31,7 @@ public class HighBoardController {
   public ResponseEntity<?> addHighBoardMember(@RequestBody HighBoard highBoard) {
     try {
       HighBoard created = highBoardService.addHighBoardMember(highBoard);
-      return ResponseEntity.ok(created);
+      return ResponseEntity.ok(HighBoardDto.from(created));
     } catch (Exception e) {
       return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
     }
@@ -41,7 +42,7 @@ public class HighBoardController {
   public ResponseEntity<?> updateHighBoardMember(@PathVariable Long id, @RequestBody HighBoard highBoard) {
     try {
       HighBoard updated = highBoardService.updateHighBoardMember(id, highBoard);
-      return ResponseEntity.ok(updated);
+      return ResponseEntity.ok(HighBoardDto.from(updated));
     } catch (EntityNotFoundException e) {
       return ResponseEntity.notFound().build();
     } catch (Exception e) {

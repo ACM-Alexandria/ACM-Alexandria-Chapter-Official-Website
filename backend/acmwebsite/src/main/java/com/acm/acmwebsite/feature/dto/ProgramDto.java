@@ -1,5 +1,6 @@
 package com.acm.acmwebsite.feature.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.time.LocalDateTime;
@@ -13,7 +14,10 @@ public class ProgramDto {
     private String time;
     private String imageUrl;
     private boolean registrationOpen;
+    // The registrations sheet is for admins only, who read it from the registrations analysis endpoint
+    @JsonIgnore
     private String googleSheetUrl;
+    @JsonIgnore
     private LocalDateTime sheetLastUpdatedAt;
     // Request-only flag: when false, creating the program skips the subscriber announcement
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
