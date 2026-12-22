@@ -1,4 +1,4 @@
-# ACM Alexandria Student Chapter
+# Alexandria University ACM Student Chapter
 User-agent: *
 Allow: /
 

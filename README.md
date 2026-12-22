@@ -1,4 +1,4 @@
-# ACM Alexandria Chapter — Official Website
+# Alexandria University ACM Student Chapter — Official Website
 
 [![Release Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -129,6 +129,12 @@ Please read our [Contributing Guidelines](CONTRIBUTING.md) to understand:
 * How to find and request issue assignments (FCFS policy).
 * Branch naming conventions and pull request rules.
 * Code review and catch-up meeting processes.
+
+---
+
+## 📄 License
+
+Released under the [MIT License](LICENSE). Other chapters are welcome to reuse this code for their own websites. The ACM name and the chapter's logo are not covered by the license.
 
 ---
 

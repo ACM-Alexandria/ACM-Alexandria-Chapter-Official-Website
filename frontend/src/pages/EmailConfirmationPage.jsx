@@ -111,7 +111,7 @@ const EmailConfirmationPage = () => {
           : "We were unable to confirm your email address."
       }
       panelTagline="One step closer to the chapter."
-      panelSub="Confirming your email ensures the security of your ACM Alexandria account and grants access to member events."
+      panelSub="Confirming your email ensures the security of your chapter account and grants access to member events."
       activeDot={1}
     >
       {/* 1. Loading State */}

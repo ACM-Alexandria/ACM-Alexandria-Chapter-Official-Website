@@ -233,7 +233,7 @@ const HeroPharos = ({ committees, clubs, stats, signedIn = false }) => {
     <section
       ref={stageRef}
       id="top"
-      aria-label="ACM Alexandria"
+      aria-label="Alexandria University ACM Student Chapter"
       className="relative h-[520vh] bg-ocean-794 text-white dark:bg-ocean-910"
       style={{ "--brk": 0, "--out": 0, "--night": 0, "--words": 0, "--plan": 0, "--build": 0, "--beam": `${BEAM_START}deg`, "--logo": 0, "--ignite": 0, "--sweep": 0, "--cta": 0 }}
     >

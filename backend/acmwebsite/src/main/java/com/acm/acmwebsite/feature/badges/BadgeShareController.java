@@ -53,7 +53,7 @@ public class BadgeShareController {
         String name = badge.member().name();
         String title = name + " · " + badge.name() + ", " + badge.periodLabel();
         String description = name + " was named " + badge.name() + " of the " + badge.groupLabel()
-                + " for " + badge.periodLabel() + " at ACM Alexandria Student Chapter.";
+                + " for " + badge.periodLabel() + " at the Alexandria University ACM Student Chapter.";
         String pageUrl = shareUrl + "/share/badges/" + publicId;
         return ResponseEntity.ok()
                 .contentType(HTML_UTF8)
@@ -81,7 +81,7 @@ public class BadgeShareController {
         html.append("<title>").append(escape(title)).append("</title>\n");
         meta(html, "name", "description", description);
         meta(html, "property", "og:type", "website");
-        meta(html, "property", "og:site_name", "ACM Alexandria Student Chapter");
+        meta(html, "property", "og:site_name", "Alexandria University ACM Student Chapter");
         meta(html, "property", "og:title", title);
         meta(html, "property", "og:description", description);
         if (image != null) {

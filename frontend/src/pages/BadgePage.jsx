@@ -29,7 +29,7 @@ const BadgePage = () => {
   const awarded = badge ? awardedOn(badge.awardedAt) : "";
   usePageMeta("badge", badge ? {
     title: `${badge.member.name}: ${badge.name}, ${badge.periodLabel}`,
-    description: `${badge.member.name} earned the ${badge.name} badge (${badge.periodLabel}) at the ACM Alexandria Student Chapter.`,
+    description: `${badge.member.name} earned the ${badge.name} badge (${badge.periodLabel}) at the Alexandria University ACM Student Chapter.`,
   } : undefined);
 
   return (
@@ -68,7 +68,7 @@ const BadgePage = () => {
               <div className="relative min-w-0">
                 <div className="flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-3">
                   <img src={logo} alt="" className="h-14 w-auto sm:h-16" />
-                  <p className="text-base font-semibold text-gold-180 sm:text-lg">ACM Alexandria Student Chapter</p>
+                  <p className="text-base font-semibold text-gold-180 sm:text-lg">Alexandria University ACM Student Chapter</p>
                 </div>
                 <h1 className="mt-4 break-words text-4xl font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-5xl">{badge.member.name}</h1>
                 <p className="mt-3 text-2xl font-bold text-ocean-114 sm:text-3xl">{badge.name}</p>

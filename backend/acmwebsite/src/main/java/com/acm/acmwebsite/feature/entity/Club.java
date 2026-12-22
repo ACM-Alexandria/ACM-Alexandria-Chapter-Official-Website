@@ -1,5 +1,6 @@
 package com.acm.acmwebsite.feature.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
@@ -20,8 +21,11 @@ public class Club {
     @CollectionTable(name = "club_social_links", joinColumns = @JoinColumn(name = "club_id"))
     @Column(name = "link")
     private List<String> socialMediaLinks;
+    // The registrations sheet is for admins only, who read it from the registrations analysis endpoint
+    @JsonIgnore
     @Column(name = "google_sheet_url")
     private String googleSheetUrl;
+    @JsonIgnore
     @Column(name = "sheet_last_updated_at")
     private LocalDateTime sheetLastUpdatedAt;
     @Column(name = "is_external", nullable = false)

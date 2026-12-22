@@ -125,13 +125,13 @@ const HomePage = () => {
     <div className="hp admin-ui min-h-screen bg-ocean-31 text-slate-800 dark:bg-ocean-911 dark:text-slate-100">
       <IslandNav links={links} />
 
-      {phone
-        ? <><PhoneHero stats={data.stats} signedIn={isAuthenticated} hasForms={forms.length > 0} /><PhonePharos /></>
-        : <HeroPharos committees={committees} clubs={clubs} stats={data.stats} signedIn={isAuthenticated} />}
+      <main id="main">
+        {phone
+          ? <><PhoneHero stats={data.stats} signedIn={isAuthenticated} hasForms={forms.length > 0} /><PhonePharos /></>
+          : <HeroPharos committees={committees} clubs={clubs} stats={data.stats} signedIn={isAuthenticated} />}
 
-      {data.gallery.length > 0 && <GallerySection images={data.gallery} />}
+        {data.gallery.length > 0 && <GallerySection images={data.gallery} />}
 
-      <main>
         <PeopleSection
           loading={loading}
           highBoard={data.highBoard}

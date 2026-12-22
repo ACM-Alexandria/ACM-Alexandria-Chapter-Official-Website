@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="x-apple-disable-message-reformatting" />
   <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
-  <title th:text="${emailTitle != null ? emailTitle : 'ACM Alexandria Chapter'}">ACM Alexandria Chapter</title>
+  <title th:text="${emailTitle != null ? emailTitle : 'Alexandria University ACM Student Chapter'}">Alexandria University ACM Student Chapter</title>
 
   <!-- Google Fonts Connection -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,15 +102,15 @@
                 <v:textbox inset="0,0,0,0">
               <![endif]-->
 
-              <!-- ACM Alexandria Branded Logo -->
-              <img th:src="${logoUrl != null ? logoUrl : 'https://raw.githubusercontent.com/ACM-Alexandria/ACM-Alexandria-Chapter-Official-Website/main/frontend/src/assets/logo/acm-logo-no-bg.png'}"
-                   src="https://raw.githubusercontent.com/ACM-Alexandria/ACM-Alexandria-Chapter-Official-Website/main/frontend/src/assets/logo/acm-logo-no-bg.png"
-                   alt="ACM Alexandria"
-                   width="150"
-                   style="display: block; margin: 0 auto 12px auto; max-width: 150px; height: auto;" />
+              <!-- The chapter's logo -->
+              <img th:src="${logoUrl != null ? logoUrl : 'https://raw.githubusercontent.com/ACM-Alexandria/ACM-Alexandria-Chapter-Official-Website/main/frontend/src/assets/logo/acm-chapter-logo-dark.png'}"
+                   src="https://raw.githubusercontent.com/ACM-Alexandria/ACM-Alexandria-Chapter-Official-Website/main/frontend/src/assets/logo/acm-chapter-logo-dark.png"
+                   alt="ACM Chapter, Alexandria University"
+                   width="220"
+                   style="display: block; margin: 0 auto 12px auto; max-width: 220px; height: auto;" />
 
               <p style="margin: 0; font-size: 13px; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 2px;">
-                Alexandria Student Chapter
+                Alexandria University ACM Student Chapter
               </p>
 
               <!--[if mso]>
@@ -171,8 +171,8 @@
 
               <!-- Copyright -->
               <p style="margin: 0 0 16px 0; font-size: 12px; color: #94a3b8;"
-                 th:text="'&copy; ' + ${#dates.format(#dates.createNow(), 'yyyy')} + ' ACM Alexandria Chapter. All rights reserved.'">
-                &copy; 2026 ACM Alexandria Chapter. All rights reserved.
+                 th:text="'&copy; ' + ${#dates.format(#dates.createNow(), 'yyyy')} + ' Alexandria University ACM Student Chapter. All rights reserved.'">
+                &copy; 2026 Alexandria University ACM Student Chapter. All rights reserved.
               </p>
 
             </td>

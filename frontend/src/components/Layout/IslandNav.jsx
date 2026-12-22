@@ -4,6 +4,7 @@ import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
 import { HiOutlineArrowRightOnRectangle, HiOutlineChevronDown, HiOutlineShieldCheck, HiOutlineUser } from "react-icons/hi2";
 import logo from "../../assets/logo/acm-logo-outline.svg";
 import { useAuth } from "../../contexts/useAuth";
+import ChapterName from "./ChapterName";
 import LogoutConfirmModal from "../auth/LogoutConfirmModal";
 import useScrollLock from "../../hooks/useScrollLock";
 import HRFolderIcon from "../icons/HRFolderIcon";
@@ -11,6 +12,7 @@ import { switchTheme } from "../../utils/themeTransition";
 import { useHideOnScroll } from "../../hooks/useHideOnScroll";
 import { usePhone } from "../../hooks/usePhone";
 import PhoneTabs from "./PhoneTabs";
+import SkipLink from "./SkipLink";
 
 // Light unless the visitor picked dark mode before (a new device opens in light mode).
 const prefersDark = () => localStorage.getItem("theme") === "dark";
@@ -100,6 +102,7 @@ const IslandNav = ({ links, home = true, solid: alwaysSolid = false, phoneTabs =
 
   return (
     <>
+      <SkipLink />
       <header ref={headerRef} className={`fixed inset-x-0 top-0 z-40 flex flex-col items-center transition-[padding,translate] duration-300 ease-out max-sm:pt-0 max-sm:focus-within:translate-y-0 sm:px-3 ${solid ? "pt-2.5" : "pt-0"} ${tucked ? "max-sm:-translate-y-full" : ""}`}>
         <div
           className={`flex w-full items-center justify-between gap-4 transition-all duration-300 ease-out sm:gap-6 ${solid
@@ -109,7 +112,7 @@ const IslandNav = ({ links, home = true, solid: alwaysSolid = false, phoneTabs =
           <NavItem href={home ? "#top" : "/"} className="flex items-center gap-2.5 whitespace-nowrap sm:gap-3">
             {/* The logo on its own, with no circle but a white outline. */}
             <img src={logo} alt="" className={`w-auto shrink-0 transition-all duration-300 max-sm:h-8 ${solid ? "h-10" : "h-12"}`} />
-            <span className="text-[15px] font-semibold sm:text-base">ACM Alexandria</span>
+            <ChapterName />
           </NavItem>
           <nav aria-label="Sections" className={`hidden gap-1 rounded-full p-1 text-sm font-medium lg:flex ${solid ? "bg-ocean-31 dark:bg-white/5" : "bg-white/10 ring-1 ring-white/15 backdrop-blur-md"}`}>
             {links.map(([href, label]) => (

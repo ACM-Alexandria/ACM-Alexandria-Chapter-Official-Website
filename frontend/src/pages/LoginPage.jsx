@@ -9,7 +9,7 @@ const LoginPage = () => {
       title="Welcome Back"
       subtitle="Sign in to your ACM account to continue"
       panelTagline="Your community awaits, let's go."
-      panelSub="Connect, learn, and grow with the ACM Alexandria Chapter — your hub for tech events, workshops, and community."
+      panelSub="Connect, learn, and grow with the Alexandria University ACM Student Chapter — your hub for tech events, workshops, and community."
       activeDot={0}
     >
       <LoginForm />

@@ -12,7 +12,7 @@ const SiteLayout = ({ children, solidNav = false, phoneTabs = true }) => {
   return (
     <div className="hp admin-ui flex min-h-screen flex-col bg-ocean-31 text-slate-800 dark:bg-ocean-911 dark:text-slate-100">
       <IslandNav links={sections} home={false} solid={solidNav} phoneTabs={phoneTabs} />
-      <main className="flex-1">{children}</main>
+      <main id="main" className="flex-1">{children}</main>
       <SiteFooter links={sections} />
     </div>
   );

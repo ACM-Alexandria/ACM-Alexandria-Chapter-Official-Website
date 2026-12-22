@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FiFacebook, FiGlobe, FiInstagram, FiLinkedin, FiMail, FiTwitter, FiYoutube } from "react-icons/fi";
-import logo from "../../assets/logo/acm-logo-no-bg.png";
+import logo from "../../assets/logo/acm-chapter-logo-dark.svg";
 import { useAuth } from "../../contexts/useAuth";
 import { getEnv } from "../../utils/env";
 import UnsubscribeConfirmModal from "../UnsubscribeConfirmModal";
@@ -11,6 +11,7 @@ import { fetchNewsSubscriptionStatus, fetchSocialLinks, subscribeToNews, unsubsc
 import { contactEmail as fallbackEmail } from "../Home/homeContent";
 
 const icons = { Facebook: FiFacebook, Instagram: FiInstagram, LinkedIn: FiLinkedin, Linkedin: FiLinkedin, YouTube: FiYoutube, Youtube: FiYoutube, X: FiTwitter, Twitter: FiTwitter };
+const sourceUrl = "https://github.com/ACM-Alexandria/ACM-Alexandria-Chapter-Official-Website";
 const linkClass = "text-sm text-ocean-145 transition-colors hover:text-white";
 const heading = "text-sm font-semibold text-white";
 
@@ -73,11 +74,11 @@ const SiteFooter = ({ social, links = [], showPartners = false }) => {
     <footer id="footer" className="bg-ocean-794 text-ocean-145 dark:bg-ocean-910">
       <div className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 sm:py-14">
         <div className="flex flex-col gap-5 sm:gap-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-4">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white sm:h-12 sm:w-12"><img src={logo} alt="" className="h-8 w-8 sm:h-9 sm:w-9 object-contain" /></span>
+          <div className="flex flex-col items-start gap-3 sm:gap-4">
+            <img src={logo} alt="ACM Chapter, Alexandria University" width="876" height="396" className="h-[5.5rem] w-auto sm:h-28" />
             <div>
-              <p className="text-[17px] font-semibold text-white sm:text-lg">ACM Alexandria</p>
-              <a href={`mailto:${email}`} className="mt-0.5 inline-flex items-center gap-1.5 text-sm hover:text-white"><FiMail className="h-4 w-4" aria-hidden="true" />{email}</a>
+              <p className="text-pretty text-[15px] font-semibold leading-snug text-white sm:text-base">Alexandria University ACM Student Chapter</p>
+              <a href={`mailto:${email}`} className="mt-1 inline-flex items-center gap-1.5 text-sm hover:text-white"><FiMail className="h-4 w-4" aria-hidden="true" />{email}</a>
             </div>
           </div>
           {socialLinks.length > 0 && (
@@ -127,7 +128,11 @@ const SiteFooter = ({ social, links = [], showPartners = false }) => {
         </div>
 
         <div className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-5 sm:pt-6 sm:mt-12 text-xs text-ocean-145/70 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} ACM Alexandria Student Chapter</p>
+          <p>© {new Date().getFullYear()} Alexandria University ACM Student Chapter</p>
+          <ul className="flex flex-wrap gap-x-6 font-medium text-ocean-145 max-sm:-my-2 max-sm:[&_a]:inline-block max-sm:[&_a]:py-2">
+            <li><Link to="/privacy" className="transition-colors hover:text-white">Privacy policy</Link></li>
+            <li><a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">Source code (MIT license)<span className="sr-only"> on GitHub, opens in a new tab</span></a></li>
+          </ul>
         </div>
       </div>
 

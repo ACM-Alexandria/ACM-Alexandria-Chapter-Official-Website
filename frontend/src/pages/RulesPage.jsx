@@ -70,7 +70,7 @@ const RulesPage = () => {
 
   return (
     <SiteLayout>
-      <PageHero eyebrow="Rules" title="How we work together" text="Guiding principles, collaborative values, and standards of excellence for the ACM Alexandria Student Chapter community." />
+      <PageHero eyebrow="Rules" title="How we work together" text="Guiding principles, collaborative values, and standards of excellence for the Alexandria University ACM Student Chapter community." />
       <div className="mx-auto max-w-[1280px] space-y-11 px-5 pb-12 pt-9 sm:space-y-20 sm:px-8 sm:py-20">
         <section id="code-of-conduct" aria-labelledby="conduct-heading">
           <Reveal>
@@ -130,7 +130,7 @@ const RulesPage = () => {
         <Reveal className="flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-ocean-794 p-8 text-white sm:flex-row sm:items-center sm:p-10 dark:bg-ocean-820">
           <div>
             <h2 className="text-xl font-semibold tracking-tight">Questions about the rules?</h2>
-            <p className="mt-1 text-ocean-114">Reach out to your committee leaders or the ACM Alexandria HR Board for clarifications.</p>
+            <p className="mt-1 text-ocean-114">Reach out to your committee leaders or the chapter's HR board for clarifications.</p>
           </div>
           <Link to="/" className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold text-ocean-676 transition-colors hover:bg-ocean-67">Back to home <FiArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </Reveal>

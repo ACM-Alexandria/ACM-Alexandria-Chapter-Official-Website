@@ -51,7 +51,7 @@ public class GmailEmailService implements EmailService {
 
             Context context = new Context();
             context.setVariable("emailTitle", "Password Reset Request — ACM Alexandria");
-            context.setVariable("preheaderText", "Reset your password for your ACM Alexandria Chapter account.");
+            context.setVariable("preheaderText", "Reset your password for your Alexandria University ACM Student Chapter account.");
             context.setVariable("buttonUrl", link);
             context.setVariable("userName", userName);
 
@@ -207,13 +207,13 @@ public class GmailEmailService implements EmailService {
 
             helper.setFrom(senderEmail);
             helper.setTo(to);
-            helper.setSubject("Welcome to ACM Alexandria Student Chapter! 🎉");
+            helper.setSubject("Welcome to the Alexandria University ACM Student Chapter! 🎉");
 
             String link = frontendUrl;
 
             Context context = new Context();
             context.setVariable("emailTitle", "Welcome to ACM Alexandria — Account Activated");
-            context.setVariable("preheaderText", "Welcome to the ACM Alexandria Chapter community!");
+            context.setVariable("preheaderText", "Welcome to the Alexandria University ACM Student Chapter community!");
             context.setVariable("userName", userName);
             context.setVariable("websiteUrl", link);
 

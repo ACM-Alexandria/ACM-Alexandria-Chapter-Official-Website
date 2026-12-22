@@ -8,5 +8,6 @@
   <url><loc>https://alex.hosting.acm.org/boards</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://alex.hosting.acm.org/faq</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://alex.hosting.acm.org/rules</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://alex.hosting.acm.org/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://alex.hosting.acm.org/register</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
 </urlset>

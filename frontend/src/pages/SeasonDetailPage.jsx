@@ -43,7 +43,7 @@ const SeasonDetailPage = () => {
   const ready = !loading && season;
   usePageMeta("season", ready ? {
     title: `ACM Radio Season ${season.seasonNumber}`,
-    description: `All ${episodes.length} ${episodes.length === 1 ? "episode" : "episodes"} of ACM Radio Season ${season.seasonNumber}: conversations with members, guests and alumni of the ACM Alexandria Student Chapter.`,
+    description: `All ${episodes.length} ${episodes.length === 1 ? "episode" : "episodes"} of ACM Radio Season ${season.seasonNumber}: conversations with members, guests and alumni of the Alexandria University ACM Student Chapter.`,
     image: season.imageUrl,
   } : undefined);
 
