@@ -10,6 +10,7 @@ public final class CacheNames {
     public static final String PAST_BOARDS = "pastBoards";
     public static final String BOARD_SEASONS = "boardSeasons";
     public static final String PARTNERS = "partners";
+    public static final String PROJECTS = "projects";
     public static final String GALLERY = "gallery";
     public static final String SOCIAL_LINKS = "socialLinks";
     public static final String RADIO = "radio";
