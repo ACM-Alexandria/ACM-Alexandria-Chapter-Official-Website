@@ -2,7 +2,7 @@
 // engines may index the page. index.html carries the home page's values for crawlers that don't run JavaScript;
 // usePageMeta swaps them as the visitor moves between pages.
 
-export const siteName = "ACM Alexandria Student Chapter";
+export const siteName = "Alexandria University ACM Student Chapter";
 export const siteUrl = "https://alex.hosting.acm.org";
 // The share preview image (1280×720) for pages without one of their own.
 export const defaultImage = `${siteUrl}/video/welcome-poster.jpg`;
@@ -24,18 +24,18 @@ export const venue = {
 export const pageMeta = {
   home: {
     path: "/",
-    title: `${siteName} | Alexandria University`,
+    title: siteName,
     description: defaultDescription,
   },
   events: {
     path: "/events",
     title: "Events: workshops, talks and competitions",
-    description: "Workshops, tech talks, hackathons and competitions run by the ACM Alexandria Student Chapter, open to every student. See what's coming up and register.",
+    description: "Workshops, tech talks, hackathons and competitions run by the Alexandria University ACM Student Chapter, open to every student. See what's coming up and register.",
   },
   programs: {
     path: "/programs",
     title: "Training programs",
-    description: "Weekly training tracks from the ACM Alexandria Student Chapter that build real skills in software, problem solving and more. Browse the programs and apply.",
+    description: "Weekly training tracks from the Alexandria University ACM Student Chapter that build real skills in software, problem solving and more. Browse the programs and apply.",
   },
   radio: {
     path: "/radio",
@@ -49,30 +49,30 @@ export const pageMeta = {
   boards: {
     path: "/boards",
     title: "Boards: the people who lead the chapter",
-    description: "The high board, committee boards and club boards of the ACM Alexandria Student Chapter, this season and in past seasons.",
+    description: "The high board, committee boards and club boards of the Alexandria University ACM Student Chapter, this season and in past seasons.",
   },
   rules: {
     path: "/rules",
     title: "Chapter rules",
-    description: "How members of the ACM Alexandria Student Chapter work together: the rules for events, committees, points and conduct.",
+    description: "How members of the Alexandria University ACM Student Chapter work together: the rules for events, committees, points and conduct.",
   },
   faq: {
     path: "/faq",
     title: "Frequently asked questions",
-    description: "Answers to common questions about joining the ACM Alexandria Student Chapter, registering for events and programs, committees and points.",
+    description: "Answers to common questions about joining the Alexandria University ACM Student Chapter, registering for events and programs, committees and points.",
   },
   // A member's badge page is meant for the links they share (LinkedIn reads the backend's share page), not for
   // search results that list students by name.
   badge: {
     title: "Chapter badge",
-    description: "A badge awarded by the ACM Alexandria Student Chapter.",
+    description: "A badge awarded by the Alexandria University ACM Student Chapter.",
     noindex: true,
   },
   login: { path: "/login", title: "Sign in", noindex: true },
   register: {
     path: "/register",
     title: "Join the chapter",
-    description: "Create your ACM Alexandria Student Chapter account to register for events, programs and committees.",
+    description: "Create your Alexandria University ACM Student Chapter account to register for events, programs and committees.",
   },
   forgotPassword: { title: "Forgot password", noindex: true },
   resetPassword: { title: "Reset password", noindex: true },

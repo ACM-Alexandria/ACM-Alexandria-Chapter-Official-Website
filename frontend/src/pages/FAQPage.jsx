@@ -109,7 +109,7 @@ const FAQPage = () => {
 
   return (
     <SiteLayout>
-      <PageHero eyebrow="FAQ" title="Frequently asked questions" text="Everything you need to know about joining ACM Alexandria, events, committees, clubs, radio, and your account.">
+      <PageHero eyebrow="FAQ" title="Frequently asked questions" text="Everything you need to know about joining the chapter, events, committees, clubs, radio, and your account.">
         <div className="relative w-full max-w-xl">
           <label htmlFor="faq-search" className="sr-only">Search questions and answers</label>
           <FiSearch aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />

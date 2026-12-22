@@ -43,7 +43,7 @@ const PharosFinale = ({ chips = [], still = false }) => {
   useScrollFrame(onFrame);
 
   return (
-    <section ref={stageRef} aria-label="Join ACM Alexandria" className={`relative bg-ocean-794 dark:bg-ocean-910 ${still ? "h-[23rem] sm:h-[min(100svh,40rem)]" : "h-[360vh]"}`} style={{ "--arrive": 0, "--build": 0, "--ignite": 0, "--sweep": 0, "--cta": 0 }}>
+    <section ref={stageRef} aria-label="Join the chapter" className={`relative bg-ocean-794 dark:bg-ocean-910 ${still ? "h-[23rem] sm:h-[min(100svh,40rem)]" : "h-[360vh]"}`} style={{ "--arrive": 0, "--build": 0, "--ignite": 0, "--sweep": 0, "--cta": 0 }}>
       <div className={`sticky top-0 overflow-hidden ${still ? "h-full" : "h-screen"} bg-[linear-gradient(180deg,#0F3A5A_0%,#0A2740_20%,#06121D_48%,#0B2236_78%,#0F3A5A_100%)] dark:bg-[linear-gradient(180deg,#081826_0%,#06121D_42%,#0B2236_78%,#0F3A5A_100%)]`}>
         <div aria-hidden="true" className="absolute inset-0">
           {stars.map((s, i) => (

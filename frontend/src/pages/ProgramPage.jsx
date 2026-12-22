@@ -73,7 +73,7 @@ const ProgramPage = () => {
 
   usePageMeta({ title: "Program", noindex: !id || Boolean(error) }, ready ? {
     title: program.name,
-    description: summary(program.description || `${program.name}, a training program by the ACM Alexandria Student Chapter.`, 160),
+    description: summary(program.description || `${program.name}, a training program by the Alexandria University ACM Student Chapter.`, 160),
     path: canonical,
     image: program.imageUrl,
   } : undefined);
@@ -82,7 +82,7 @@ const ProgramPage = () => {
   const dates = program?.startDate && program?.endDate
     ? `${longDate(program.startDate)} to ${longDate(program.endDate)}`
     : program?.startDate ? `Starts ${longDate(program.startDate)}` : null;
-  const lead = [program?.time, dates].filter(Boolean).join(" · ") || "A training program by the ACM Alexandria Student Chapter";
+  const lead = [program?.time, dates].filter(Boolean).join(" · ") || "A training program by the Alexandria University ACM Student Chapter";
 
   return (
     <>

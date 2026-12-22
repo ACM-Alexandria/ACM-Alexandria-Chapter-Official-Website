@@ -79,6 +79,7 @@ public class BadgeCardRenderer {
     // The ACM logo on its own, with a white outline and no circle, before the chapter
     // name. Loaded once; the chapter name is still drawn (without the logo) if the file is missing.
     private static final int LOGO_ROW = 66;
+    private static final String CHAPTER_NAME = "Alexandria University ACM Student Chapter";
     private final BufferedImage logo = loadLogo();
 
     private static BufferedImage loadLogo() {
@@ -429,9 +430,11 @@ public class BadgeCardRenderer {
 
         // The chapter row: the logo, then the chapter name centered on it.
         int logoWidth = drawLogo(g, x, y);
-        FontMetrics chapterMetrics = g.getFontMetrics(chapter);
         int chapterX = x + (logoWidth > 0 ? logoWidth + 16 : 0);
-        drawLine(g, chapter, GOLD_TEXT, "ACM Alexandria Student Chapter", chapterX,
+        // Server fonts differ in width, so the name shrinks to fit rather than being cut.
+        chapter = fitting(g, chapter, List.of(CHAPTER_NAME), maxWidth - (chapterX - x), 16);
+        FontMetrics chapterMetrics = g.getFontMetrics(chapter);
+        drawLine(g, chapter, GOLD_TEXT, CHAPTER_NAME, chapterX,
                 y + LOGO_ROW / 2 + (chapterMetrics.getAscent() - chapterMetrics.getDescent()) / 2, maxWidth - (chapterX - x));
         y += sizes[0];
         y += gaps[0];

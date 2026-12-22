@@ -172,7 +172,7 @@ class AdminEmailServiceTest {
 
         String html = engine.process("mail/custom-email", context);
 
-        assertTrue(html.contains("Alexandria Student Chapter"));
+        assertTrue(html.contains("Alexandria University ACM Student Chapter"));
         assertTrue(html.contains("Chapter update"), html);
         assertTrue(html.contains("<p>Message content</p>"));
         assertTrue(html.contains("Connect With Us"));

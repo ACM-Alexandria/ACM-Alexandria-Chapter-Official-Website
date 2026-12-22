@@ -108,7 +108,7 @@ const PeriodPoster = ({ ref, format, mode = "all", badge, periodTitle, periodLab
 
       <div style={{ position: "relative", display: "flex", alignItems: "center", gap: Math.round(h.logo * 0.28), justifyContent: story ? "center" : "flex-start" }}>
         <img src={logo} alt="" style={{ height: Math.round(h.logo * 1.15), width: "auto", flex: "0 0 auto" }} />
-        <p style={{ margin: 0, fontSize: h.chapter, fontWeight: 600, color: SOFT }}>ACM Alexandria Student Chapter</p>
+        <p style={{ margin: 0, fontSize: h.chapter, fontWeight: 600, color: SOFT }}>Alexandria University ACM Student Chapter</p>
       </div>
 
       <div style={{ position: "relative", marginTop: h.gap, display: "flex", flexDirection: story ? "column" : "row", alignItems: "center", gap: story ? 26 : 26, textAlign: story ? "center" : "left" }}>

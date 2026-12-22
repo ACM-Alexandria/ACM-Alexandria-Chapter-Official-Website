@@ -16,7 +16,7 @@ const badgeShareUrl = (publicId) => `${shareBase()}/share/badges/${publicId}`;
 const HASHTAGS = "#ACMAlex #ACMAlexandria";
 
 const shareText = (badge) => `I'm happy to share that I was named ${badge.name} of the ${badgeGroupLabel(badge)} `
-  + `for ${badge.periodLabel} at ACM Alexandria Student Chapter.\n\n${badgeShareUrl(badge.publicId)}\n\n${HASHTAGS}`;
+  + `for ${badge.periodLabel} at the Alexandria University ACM Student Chapter.\n\n${badgeShareUrl(badge.publicId)}\n\n${HASHTAGS}`;
 
 // On a computer: LinkedIn's post box on the web, with the message already written.
 const linkedInUrl = (badge) => `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(shareText(badge))}`;

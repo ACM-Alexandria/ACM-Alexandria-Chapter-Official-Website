@@ -88,7 +88,7 @@ const EventPage = () => {
   const endsOtherDay = start && valid(event.endTime) && new Date(event.endTime).toDateString() !== start.toDateString();
   usePageMeta({ title: "Event", noindex: !id || Boolean(error) }, ready ? {
     title: event.name,
-    description: summary(event.description || `${event.name}, an event by the ACM Alexandria Student Chapter.`, 160),
+    description: summary(event.description || `${event.name}, an event by the Alexandria University ACM Student Chapter.`, 160),
     path: canonical,
     image: event.imageUrl,
   } : undefined);

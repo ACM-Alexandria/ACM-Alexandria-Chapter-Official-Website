@@ -1,4 +1,4 @@
-# ACM Alexandria Chapter — Official Website
+# Alexandria University ACM Student Chapter — Official Website
 
 [![Release Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](package.json)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)

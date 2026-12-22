@@ -60,7 +60,7 @@ const BadgeBanner = ({ badge, awardedOn, className = "", children }) => (
     <div className="absolute flex flex-col justify-center" style={{ left: cq(452), width: cq(668), top: cq(40), bottom: cq(40) }}>
       <div style={{ display: "flex", alignItems: "center", gap: cq(16) }}>
         <img src={logo} alt="" style={{ height: cq(66), width: "auto", flex: "0 0 auto" }} />
-        <p style={{ fontSize: cq(26), fontWeight: 700, lineHeight: 1.2, color: "#FFE7A3" }}>ACM Alexandria Student Chapter</p>
+        <p style={{ fontSize: cq(26), fontWeight: 700, lineHeight: 1.2, color: "#FFE7A3" }}>Alexandria University ACM Student Chapter</p>
       </div>
       <h1 style={{ marginTop: cq(28), fontSize: cq(nameSize(badge.member.name)), fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.02em", overflowWrap: "anywhere" }}>
         {badge.member.name}
