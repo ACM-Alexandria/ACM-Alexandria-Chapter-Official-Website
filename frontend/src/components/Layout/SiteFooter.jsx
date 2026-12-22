@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FiFacebook, FiGlobe, FiInstagram, FiLinkedin, FiMail, FiTwitter, FiYoutube } from "react-icons/fi";
-import logo from "../../assets/logo/acm-logo-no-bg.png";
+import logo from "../../assets/logo/acm-chapter-logo-dark.svg";
 import { useAuth } from "../../contexts/useAuth";
 import { getEnv } from "../../utils/env";
 import UnsubscribeConfirmModal from "../UnsubscribeConfirmModal";
@@ -73,11 +73,11 @@ const SiteFooter = ({ social, links = [], showPartners = false }) => {
     <footer id="footer" className="bg-ocean-794 text-ocean-145 dark:bg-ocean-910">
       <div className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 sm:py-14">
         <div className="flex flex-col gap-5 sm:gap-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white sm:h-12 sm:w-12"><img src={logo} alt="" className="h-8 w-8 sm:h-9 sm:w-9 object-contain" /></span>
+          <div className="flex flex-col items-start gap-3 sm:gap-4">
+            <img src={logo} alt="ACM Chapter, Alexandria University" width="876" height="396" className="h-[5.5rem] w-auto sm:h-28" />
             <div>
-              <p className="text-pretty text-[17px] font-semibold leading-snug text-white sm:text-lg">Alexandria University ACM Student Chapter</p>
-              <a href={`mailto:${email}`} className="mt-0.5 inline-flex items-center gap-1.5 text-sm hover:text-white"><FiMail className="h-4 w-4" aria-hidden="true" />{email}</a>
+              <p className="text-pretty text-[15px] font-semibold leading-snug text-white sm:text-base">Alexandria University ACM Student Chapter</p>
+              <a href={`mailto:${email}`} className="mt-1 inline-flex items-center gap-1.5 text-sm hover:text-white"><FiMail className="h-4 w-4" aria-hidden="true" />{email}</a>
             </div>
           </div>
           {socialLinks.length > 0 && (

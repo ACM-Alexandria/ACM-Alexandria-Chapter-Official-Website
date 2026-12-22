@@ -96,7 +96,7 @@ jobs:
           key: ${{ secrets.CPANEL_SSH_KEY }}
           passphrase: ${{ secrets.CPANEL_SSH_PASSPHRASE }}
           port: ${{ secrets.CPANEL_SSH_PORT }}
-          source: "frontend/dist/index.html,frontend/dist/assets,frontend/dist/robots.txt,frontend/dist/sitemap.xml"
+          source: "frontend/dist/index.html,frontend/dist/assets,frontend/dist/robots.txt,frontend/dist/sitemap.xml,frontend/dist/acm-chapter-logo.png"
           target: "/home/alexhosting/public_html"
           strip_components: 2
 
