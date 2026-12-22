@@ -37,6 +37,11 @@ export const pageMeta = {
     title: "Training programs",
     description: "Weekly training tracks from the Alexandria University ACM Student Chapter that build real skills in software, problem solving and more. Browse the programs and apply.",
   },
+  projects: {
+    path: "/projects",
+    title: "Projects built by our members",
+    description: "Software designed, built and run by members of the Alexandria University ACM Student Chapter for students: what each project does, who built it, and where to use it.",
+  },
   radio: {
     path: "/radio",
     title: "ACM Radio podcast",

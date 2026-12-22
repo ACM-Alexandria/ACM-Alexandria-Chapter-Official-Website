@@ -19,6 +19,8 @@ import FAQPage from "./pages/FAQPage";
 import BadgePage from "./pages/BadgePage";
 import EventPage from "./pages/EventPage";
 import ProgramPage from "./pages/ProgramPage";
+import ProjectsPage from "./pages/ProjectsPage";
+import ProjectPage from "./pages/ProjectPage";
 
 // Member and admin pages load on first visit, so the public pages (what search engines and new visitors open)
 // don't download the dashboards and the rich-text editor.
@@ -43,6 +45,8 @@ function App() {
         <Route path="/events/:slug" element={<EventPage />} />
         <Route path="/programs" element={<ProgramsPage />} />
         <Route path="/programs/:slug" element={<ProgramPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/:slug" element={<ProjectPage />} />
         <Route path="/radio" element={<RadioPage />} />
         <Route path="/radio/seasons/:id" element={<SeasonDetailPage />} />
         <Route path="/rules" element={<RulesPage />} />

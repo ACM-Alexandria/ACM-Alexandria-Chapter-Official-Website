@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
-import { FiBookOpen, FiCalendar, FiChevronRight, FiFileText, FiHelpCircle, FiHome, FiMenu, FiMoon, FiRadio, FiSun, FiUserPlus, FiUsers, FiX } from "react-icons/fi";
+import { FiBookOpen, FiBox, FiCalendar, FiChevronRight, FiFileText, FiHelpCircle, FiHome, FiMenu, FiMoon, FiRadio, FiSun, FiUserPlus, FiUsers, FiX } from "react-icons/fi";
 import { HiOutlineArrowRightOnRectangle } from "react-icons/hi2";
 import useOverlay from "../../hooks/useOverlay";
 import { useSectionInView } from "../../hooks/useSectionInView";
 
 const morePages = [
+  { to: "/projects", label: "Projects", icon: FiBox },
   { to: "/boards", label: "Past boards", icon: FiUsers },
   { to: "/faq", label: "FAQ", icon: FiHelpCircle },
   { to: "/rules", label: "Rules", icon: FiFileText },
@@ -85,6 +86,8 @@ const places = {
   Programs: { icon: FiBookOpen, path: "/programs", to: "/programs" },
   Radio: { icon: FiRadio, path: "/radio", to: "/radio" },
 };
+// Links with no room in the bar: they are in the menu instead.
+const inMenu = ["Projects"];
 // Home stays lit through the lighthouse below the hero, and People through the committees and clubs.
 const covers = { top: ["top", "pharos"], people: ["people", "committees", "clubs"] };
 
@@ -96,7 +99,7 @@ const covers = { top: ["top", "pharos"], people: ["people", "committees", "clubs
 const PhoneTabs = ({ links, hidden = false, ...account }) => {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const all = [[pathname === "/" ? "#top" : "/", "Home"], ...links];
+  const all = [[pathname === "/" ? "#top" : "/", "Home"], ...links.filter(([, label]) => !inMenu.includes(label))];
   const current = useSectionInView(all.filter(([href]) => href.startsWith("#")).map(([href]) => href.slice(1)).join(" "), covers);
   const { isAuthenticated, user } = account;
 
