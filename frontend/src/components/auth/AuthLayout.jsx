@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FiArrowLeft, FiMoon, FiSun } from "react-icons/fi";
 import acmLogo from "../../assets/logo/acm-logo-outline.svg";
 import ChapterName from "../Layout/ChapterName";
+import SkipLink from "../Layout/SkipLink";
 import NightSky from "../ui/NightSky";
 import { switchTheme } from "../../utils/themeTransition";
 
@@ -30,6 +31,7 @@ const AuthLayout = ({ title, subtitle, panelTagline, panelSub, isReversed = fals
 
   return (
     <div className={`hp admin-ui flex min-h-screen bg-ocean-31 text-slate-800 dark:bg-ocean-911 dark:text-slate-100 ${isReversed ? "flex-row-reverse" : ""}`}>
+      <SkipLink />
       <aside aria-hidden="true" className="relative hidden w-[44%] shrink-0 overflow-hidden bg-[linear-gradient(180deg,#081826_0%,#06121D_45%,#0B2236_78%,#0F3A5A_100%)] md:block">
         <div className="absolute inset-0">
           {stars.map((s, i) => (
@@ -60,7 +62,7 @@ const AuthLayout = ({ title, subtitle, panelTagline, panelSub, isReversed = fals
             {isDark ? <FiSun className="h-[18px] w-[18px]" aria-hidden="true" /> : <FiMoon className="h-[18px] w-[18px]" aria-hidden="true" />}
           </button>
         </header>
-        <main className="flex flex-1 items-center justify-center px-5 pb-12 sm:px-8">
+        <main id="main" className="flex flex-1 items-center justify-center px-5 pb-12 sm:px-8">
           <div className="w-full max-w-md">
             <div className="mb-8" style={{ animation: "hp-rise 0.6s cubic-bezier(0.22,1,0.36,1) both" }}>
               <h1 className="text-3xl font-semibold tracking-[-0.03em] text-slate-900 sm:text-4xl dark:text-white">{title}</h1>

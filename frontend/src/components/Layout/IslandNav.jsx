@@ -12,6 +12,7 @@ import { switchTheme } from "../../utils/themeTransition";
 import { useHideOnScroll } from "../../hooks/useHideOnScroll";
 import { usePhone } from "../../hooks/usePhone";
 import PhoneTabs from "./PhoneTabs";
+import SkipLink from "./SkipLink";
 
 // Light unless the visitor picked dark mode before (a new device opens in light mode).
 const prefersDark = () => localStorage.getItem("theme") === "dark";
@@ -101,6 +102,7 @@ const IslandNav = ({ links, home = true, solid: alwaysSolid = false, phoneTabs =
 
   return (
     <>
+      <SkipLink />
       <header ref={headerRef} className={`fixed inset-x-0 top-0 z-40 flex flex-col items-center transition-[padding,translate] duration-300 ease-out max-sm:pt-0 max-sm:focus-within:translate-y-0 sm:px-3 ${solid ? "pt-2.5" : "pt-0"} ${tucked ? "max-sm:-translate-y-full" : ""}`}>
         <div
           className={`flex w-full items-center justify-between gap-4 transition-all duration-300 ease-out sm:gap-6 ${solid

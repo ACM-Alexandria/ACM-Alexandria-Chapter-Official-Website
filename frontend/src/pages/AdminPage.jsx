@@ -874,7 +874,7 @@ const AdminPage = () => {
     <div className="min-h-screen bg-ocean-31 dark:bg-ocean-916 text-slate-800 dark:text-slate-100 font-sans">
       <IslandNav links={siteSections} home={false} solid />
 
-      <main className="admin-ui pt-[106px] pb-20 px-4 sm:px-6 md:px-12 max-w-[1600px] mx-auto flex flex-col gap-6">
+      <main id="main" className="admin-ui pt-[106px] pb-20 px-4 sm:px-6 md:px-12 max-w-[1600px] mx-auto flex flex-col gap-6">
         <AdminPageHeader
           title="Dashboard"
           description="Administration"
