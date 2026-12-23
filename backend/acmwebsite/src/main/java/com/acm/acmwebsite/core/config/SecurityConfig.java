@@ -98,6 +98,10 @@ public class SecurityConfig { // Renamed from CorsConfig as recommended
                         .hasAnyRole("SUPER_ADMIN", "ACM_HIGH_BOARD", "ACM_COMMITTEE_BOARD", "ACM_CLUB_BOARD")
                         // Public board browsing; writes retain their existing authorization.
                         .requestMatchers(HttpMethod.GET, "/api/boards/seasons", "/api/boards/past/*").permitAll()
+                        // Chapter projects: published ones are public, the list with drafts and all writes are not.
+                        .requestMatchers(HttpMethod.GET, "/api/projects/manage").hasAnyRole("SUPER_ADMIN", "ACM_HIGH_BOARD")
+                        .requestMatchers(HttpMethod.GET, "/api/projects", "/api/projects/*").permitAll()
+                        .requestMatchers("/api/projects/**").hasAnyRole("SUPER_ADMIN", "ACM_HIGH_BOARD")
                         // Public chapter totals shown on the home page.
                         .requestMatchers(HttpMethod.GET, "/api/stats").permitAll()
                         // Public badge pages (shared on LinkedIn).

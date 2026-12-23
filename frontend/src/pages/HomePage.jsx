@@ -14,6 +14,7 @@ import ExclusiveFormsSection from "../components/Home/sections/ExclusiveFormsSec
 import PeopleSection from "../components/Home/sections/PeopleSection";
 import EventsSection from "../components/Home/sections/EventsSection";
 import ProgramsSection from "../components/Home/sections/ProgramsSection";
+import ProjectsSection from "../components/Home/sections/ProjectsSection";
 import RadioSection from "../components/Home/sections/RadioSection";
 import PartnersSection from "../components/Home/sections/PartnersSection";
 import ClubDetailsSidebar from "../components/details/ClubDetailsSidebar";
@@ -24,7 +25,7 @@ import usePageMeta from "../hooks/usePageMeta";
 import { usePhone } from "../hooks/usePhone";
 
 // The public home page: the hero and lighthouse scene, the gallery, the chapter's people, then events,
-// programs, and ACM Radio, with the exclusive forms (the backend leaves out internal ones for visitors and the plain
+// programs, the projects members built, and ACM Radio, with the exclusive forms (the backend leaves out internal ones for visitors and the plain
 // USER role) and partners when there
 // are any. A section without content
 // is left out. Design: docs/home-page-redesign/DESIGN.md.
@@ -112,6 +113,7 @@ const HomePage = () => {
     ["#people", "People"],
     has("events") && ["#events", "Events"],
     has("programs") && ["#programs", "Programs"],
+    has("projects") && ["#projects", "Projects"],
     has("radio") && ["#radio", "Radio"],
   ].filter(Boolean);
 
@@ -149,6 +151,8 @@ const HomePage = () => {
         {has("events") && <EventsSection loading={loading} events={data.events} count={data.counts.events} />}
 
         {has("programs") && <ProgramsSection loading={loading} programs={data.programs} count={data.counts.programs} />}
+
+        {has("projects") && <ProjectsSection loading={loading} projects={data.projects} />}
 
         {has("radio") && <RadioSection loading={loading} seasons={data.radio} count={data.counts.radio} />}
 

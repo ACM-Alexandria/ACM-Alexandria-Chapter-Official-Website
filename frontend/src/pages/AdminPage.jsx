@@ -24,6 +24,7 @@ import FAQManagementTab from "../components/AdminPage/ManagementSection/FAQManag
 import UserManagementTab from "../components/AdminPage/ManagementSection/UserManagementTab";
 import GalleryTab from "../components/AdminPage/ManagementSection/GalleryTab";
 import PastBoardsTab from "../components/AdminPage/PastBoardsSection/PastBoardsTab";
+import ProjectsTab from "../components/AdminPage/ProjectsSection/ProjectsTab";
 import EmailCenterTab from "../components/AdminPage/EmailCenterSection/EmailCenterTab";
 import BadgesTab from "../components/AdminPage/BadgesSection/BadgesTab";
 import SeasonSettingsTab from "../components/AdminPage/SeasonSettingsSection/SeasonSettingsTab";
@@ -58,6 +59,7 @@ import {
   FiRadio,
   FiMessageSquare,
   FiGlobe,
+  FiBox,
   FiMail,
   FiLock,
   FiHelpCircle,
@@ -135,10 +137,13 @@ const AdminPage = () => {
   const canSeeHRFeedback =
     isSuperAdmin || (user?.role === "ACM_COMMITTEE_BOARD" && user?.committeeName === "HR Committee");
 
+  const canManageProjects = ["SUPER_ADMIN", "ACM_HIGH_BOARD"].includes(user?.role);
+
   const mgmtTabs = [
     ...SHARED_RESOURCE_TABS.slice(0, 5),
     { id: "radio", label: "Radio", icon: FiRadio },
     ...SHARED_RESOURCE_TABS.slice(5),
+    ...(canManageProjects ? [{ id: "projects", label: "Projects", icon: FiBox }] : []),
     { id: "gallery", label: "Gallery", icon: FiGrid },
     { id: "socialLinks", label: "Social Links", icon: FiShare2 },
     { id: "partners", label: "Partners", icon: FiGlobe },
@@ -868,7 +873,7 @@ const AdminPage = () => {
   };
   const sectionName = sectionNames[mgmtTab] || mgmtTab;
 
-  const hasOwnHeader = ["users", "gallery", "feedback", "hrFeedback", "pastBoards", "faq"].includes(mgmtTab);
+  const hasOwnHeader = ["users", "gallery", "feedback", "hrFeedback", "pastBoards", "faq", "projects"].includes(mgmtTab);
 
   return (
     <div className="min-h-screen bg-ocean-31 dark:bg-ocean-916 text-slate-800 dark:text-slate-100 font-sans">
@@ -971,11 +976,13 @@ const AdminPage = () => {
                   </div>
                 )}
 
-                {/* Users, gallery, feedback and past boards render their own UI */}
+                {/* Users, projects, gallery, feedback and past boards render their own UI */}
                 {mgmtTab === "pastBoards" ? (
                   <PastBoardsTab />
                 ) : mgmtTab === "users" ? (
                   <UserManagementTab />
+                ) : mgmtTab === "projects" ? (
+                  <ProjectsTab />
                 ) : mgmtTab === "gallery" ? (
                   <GalleryTab />
                 ) : mgmtTab === "feedback" ? (

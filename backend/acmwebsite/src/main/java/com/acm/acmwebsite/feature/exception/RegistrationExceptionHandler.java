@@ -46,6 +46,11 @@ public class RegistrationExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", ex.getMessage()));
     }
 
+    @ExceptionHandler(DuplicateProjectNameException.class)
+    public ResponseEntity<Map<String, String>> handleDuplicateProjectName(DuplicateProjectNameException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", ex.getMessage()));
+    }
+
     @ExceptionHandler(BoardArchiveConflictException.class)
     public ResponseEntity<Map<String, String>> handleBoardArchiveConflict(BoardArchiveConflictException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", ex.getMessage()));
