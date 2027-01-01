@@ -9,6 +9,7 @@ import {
   fetchSocialLinks,
   fetchStats,
 } from "../../services/homePageService";
+import { fetchProjects } from "../../services/projectsService";
 import { fetchBoardSeasons } from "../../services/pastBoardsService";
 
 // Turns the API responses into the shapes the home page components use, and loads them all at once.
@@ -30,6 +31,7 @@ export const emptyHomeData = {
   highBoard: [],
   events: [],
   programs: [],
+  projects: [],
   radio: [],
   gallery: [],
   social: [],
@@ -44,7 +46,7 @@ const latestEpisode = (episodes = []) => {
   return episode ? { number: episode.episodeNumber, title: episode.title, guest: episode.guest, url: episode.url } : null;
 };
 
-export const toHomeData = ({ committees, clubs, highBoard, events, programs, seasons, gallery, social, boardSeasons, stats }) => ({
+export const toHomeData = ({ committees, clubs, highBoard, events, programs, projects, seasons, gallery, social, boardSeasons, stats }) => ({
   committees: items(committees).map((c) => ({
     id: c.id,
     name: (c.name || "").trim(),
@@ -75,6 +77,7 @@ export const toHomeData = ({ committees, clubs, highBoard, events, programs, sea
     time: p.time,
     open: Boolean(p.registrationOpen),
   })),
+  projects: items(projects),
   radio: items(seasons).map((r) => ({ id: r.id, season: r.seasonNumber, imageUrl: r.imageUrl, episodes: (r.episodes || []).length, latest: latestEpisode(r.episodes) })),
   gallery: items(gallery).map((g) => g.imageUrl).filter(Boolean),
   social: items(social).map((s) => ({ platform: s.platform, url: s.url })),
@@ -94,6 +97,7 @@ export const fetchHomeData = async () => {
     highBoard: fetchHighBoard,
     events: () => fetchEvents(0),
     programs: () => fetchPrograms(0),
+    projects: fetchProjects,
     seasons: () => fetchSeasons(0),
     gallery: fetchGalleryImages,
     social: fetchSocialLinks,

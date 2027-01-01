@@ -1,4 +1,4 @@
-// Readable addresses for event and program pages: /events/12-icpc-training-camp. The number finds the item; the
+// Readable addresses for event, program and project pages: /events/12-icpc-training-camp. The number finds the item; the
 // words are there for people and search engines, so an old or mistyped name still opens the page and is then
 // corrected.
 
@@ -23,6 +23,7 @@ const withSlug = (id, name) => {
 
 export const eventPath = (event) => `/events/${withSlug(event.id, event.name)}`;
 export const programPath = (program) => `/programs/${withSlug(program.id, program.name)}`;
+export const projectPath = (project) => `/projects/${withSlug(project.id, project.name)}`;
 
 // The id at the start of an address part ("12-icpc-training-camp" -> 12), or null when there is none.
 export const idFromSlug = (value = "") => {

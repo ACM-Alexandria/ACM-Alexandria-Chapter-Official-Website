@@ -34,6 +34,8 @@ const ModalShell = ({
       // With dialogs stacked (e.g. a confirmation over this one), Escape closes only the top one
       const overlays = document.querySelectorAll("[data-modal-overlay]");
       if (overlays[overlays.length - 1] !== overlayRef.current) return;
+      // onClose may open a confirmation, which must not be dismissed by this same key press
+      e.stopPropagation();
       onClose();
     };
     document.addEventListener("keydown", handleKeyDown);
