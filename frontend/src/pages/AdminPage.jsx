@@ -137,13 +137,11 @@ const AdminPage = () => {
   const canSeeHRFeedback =
     isSuperAdmin || (user?.role === "ACM_COMMITTEE_BOARD" && user?.committeeName === "HR Committee");
 
-  const canManageProjects = ["SUPER_ADMIN", "ACM_HIGH_BOARD"].includes(user?.role);
-
   const mgmtTabs = [
     ...SHARED_RESOURCE_TABS.slice(0, 5),
     { id: "radio", label: "Radio", icon: FiRadio },
     ...SHARED_RESOURCE_TABS.slice(5),
-    ...(canManageProjects ? [{ id: "projects", label: "Projects", icon: FiBox }] : []),
+    { id: "projects", label: "Projects", icon: FiBox },
     { id: "gallery", label: "Gallery", icon: FiGrid },
     { id: "socialLinks", label: "Social Links", icon: FiShare2 },
     { id: "partners", label: "Partners", icon: FiGlobe },
