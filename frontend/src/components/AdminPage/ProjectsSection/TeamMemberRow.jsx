@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { FiCheck, FiX } from "react-icons/fi";
+import { MdDragIndicator } from "react-icons/md";
 import { searchUsers } from "../../../services/adminService";
 import Avatar from "../../ui/Avatar";
 import { fieldClass, hintClass } from "../SharedComponents/adminStyles";
@@ -32,9 +33,13 @@ const LinkedMember = ({ member, onUnlink }) => (
   </div>
 );
 
-// One person on the team. Typing searches the site's accounts; picking one links it, and leaving the text as it is
+// On phones the name shares a line with the handle and the remove button, and the other fields go under them.
+const below = "max-sm:order-last max-sm:col-span-full";
+
+// One person on the team. `dragHandle` has the handle's props, and `dropLine` is where to show that a dragged row would
+// land: "above", "below" or nothing. Typing searches the site's accounts; picking one links it, and leaving the text as it is
 // keeps a plain name for someone who has no account.
-const TeamMemberRow = ({ member, linkedIds, onChange, below, className, removeButton }) => {
+const TeamMemberRow = ({ member, linkedIds, onChange, removeButton, dragHandle, dragging, dropLine }) => {
   const listId = useId();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -81,7 +86,16 @@ const TeamMemberRow = ({ member, linkedIds, onChange, below, className, removeBu
   };
 
   return (
-    <div className={`${className} sm:grid-cols-[repeat(3,minmax(0,1fr))_auto]`}>
+    <div className={`relative grid grid-cols-[auto_minmax(0,1fr)_auto] gap-2 max-sm:pb-2 sm:grid-cols-[auto_repeat(3,minmax(0,1fr))_auto] ${dragging ? "opacity-50" : ""}`}>
+      {dropLine && <span aria-hidden="true" className={`pointer-events-none absolute inset-x-0 h-0.5 rounded-full bg-ocean-461 ${dropLine === "above" ? "-top-1.5" : "-bottom-1.5"}`} />}
+      <button
+        type="button"
+        title="Drag to reorder"
+        className="-ml-1.5 flex h-10 w-8 cursor-grab touch-none select-none items-center justify-center rounded-lg text-slate-500 transition-colors hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-461/50 active:cursor-grabbing disabled:cursor-default disabled:opacity-30 dark:text-slate-400 dark:hover:text-slate-100"
+        {...dragHandle}
+      >
+        <MdDragIndicator className="h-5 w-5" aria-hidden="true" />
+      </button>
       {member.userId ? (
         <LinkedMember member={member} onUnlink={unlink} />
       ) : (

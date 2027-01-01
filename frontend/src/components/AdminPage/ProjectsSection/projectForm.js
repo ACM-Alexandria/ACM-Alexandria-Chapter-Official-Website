@@ -4,6 +4,13 @@ let nextKey = 0;
 // Rows need a key that stays with them while others are added and removed.
 export const row = (values) => ({ key: ++nextKey, ...values });
 
+// A copy of the list with the item at `from` moved to `to`
+export const moved = (list, from, to) => {
+  const next = [...list];
+  next.splice(to, 0, ...next.splice(from, 1));
+  return next;
+};
+
 export const emptyLink = (type) => row({ type, url: "" });
 export const emptyFeature = () => row({ title: "", text: "" });
 // userId links a member to their account, which then supplies the name, photo and LinkedIn
