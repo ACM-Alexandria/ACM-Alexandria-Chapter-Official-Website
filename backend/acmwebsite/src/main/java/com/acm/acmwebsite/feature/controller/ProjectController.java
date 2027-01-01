@@ -15,7 +15,9 @@ import java.util.List;
 @RequestMapping("/api/projects")
 public class ProjectController {
 
-    private static final String CAN_MANAGE = "hasAnyRole('SUPER_ADMIN', 'ACM_HIGH_BOARD')";
+    // Everyone who can open the admin panel
+    private static final String CAN_MANAGE =
+            "hasAnyRole('SUPER_ADMIN', 'ACM_HIGH_BOARD', 'ACM_COMMITTEE_BOARD', 'ACM_CLUB_BOARD')";
 
     private final ProjectService projectService;
 

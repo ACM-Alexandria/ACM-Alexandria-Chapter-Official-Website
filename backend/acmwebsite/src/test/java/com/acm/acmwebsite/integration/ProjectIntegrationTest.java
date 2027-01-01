@@ -129,12 +129,12 @@ class ProjectIntegrationTest {
     }
 
     @Test
-    @DisplayName("Signed-out visitors, members and the other boards can't manage projects")
+    @DisplayName("Signed-out visitors and accounts without the admin panel can't manage projects")
     void onlyAdminsManage() throws Exception {
         long id = create(full("TaskStream", true));
         String body = json(full("Changed", true));
 
-        for (Role role : List.of(Role.USER, Role.ACM_MEMBER, Role.ACM_COMMITTEE_BOARD, Role.ACM_CLUB_BOARD)) {
+        for (Role role : List.of(Role.USER, Role.ACM_MEMBER)) {
             String token = tokenFor(role);
             mockMvc.perform(as(token, get("/api/projects/manage"))).andExpect(status().isForbidden());
             mockMvc.perform(as(token, post("/api/projects")).contentType(MediaType.APPLICATION_JSON).content(body))
@@ -148,6 +148,26 @@ class ProjectIntegrationTest {
         mockMvc.perform(get("/api/projects/manage")).andExpect(status().is4xxClientError());
         mockMvc.perform(delete("/api/projects/{id}", id)).andExpect(status().is4xxClientError());
         assertThat(projectRepository.findById(id)).get().extracting("name").isEqualTo("TaskStream");
+    }
+
+    @Test
+    @DisplayName("Everyone who can open the admin panel can manage projects")
+    void everyBoardManages() throws Exception {
+        for (Role role : List.of(Role.SUPER_ADMIN, Role.ACM_HIGH_BOARD, Role.ACM_COMMITTEE_BOARD, Role.ACM_CLUB_BOARD)) {
+            String token = role == Role.ACM_HIGH_BOARD ? highBoard : tokenFor(role);
+            String name = "Project of " + role;
+            mockMvc.perform(as(token, post("/api/projects")).contentType(MediaType.APPLICATION_JSON).content(json(full(name, false))))
+                    .andExpect(status().isCreated());
+            long id = projectRepository.findAll().stream().filter(p -> p.getName().equals(name)).findFirst().orElseThrow().getId();
+            mockMvc.perform(as(token, get("/api/projects/manage")))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$[*].name", contains(name)));
+            mockMvc.perform(as(token, put("/api/projects/{id}", id)).contentType(MediaType.APPLICATION_JSON).content(json(full(name, true))))
+                    .andExpect(status().isOk());
+            mockMvc.perform(as(token, put("/api/projects/reorder")).contentType(MediaType.APPLICATION_JSON).content("[" + id + "]"))
+                    .andExpect(status().isNoContent());
+            mockMvc.perform(as(token, delete("/api/projects/{id}", id))).andExpect(status().isNoContent());
+        }
     }
 
     @Test
