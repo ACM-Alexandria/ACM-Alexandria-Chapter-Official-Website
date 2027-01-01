@@ -14,14 +14,9 @@ import {
   tagBrandClass, tagMutedClass, tagSuccessClass, tagWarnClass,
 } from "../SharedComponents/adminStyles";
 import ProjectFormModal from "./ProjectFormModal";
+import { moved } from "./projectForm";
 
 const statusTags = { LIVE: tagSuccessClass, COMING_SOON: tagBrandClass, IN_DEVELOPMENT: tagWarnClass };
-
-const moved = (list, from, to) => {
-  const next = [...list];
-  next.splice(to, 0, ...next.splice(from, 1));
-  return next;
-};
 
 // The chapter's projects: add, edit, delete, and set the order they show in on the site. Rows are dragged by their
 // handle, moved with the arrow keys on it, or moved from the actions sheet on phones.

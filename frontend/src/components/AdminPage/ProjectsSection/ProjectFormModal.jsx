@@ -10,7 +10,8 @@ import {
   fieldClass, hintClass, iconButtonDangerClass, labelClass, noticeClass, primaryButtonClass, secondaryButtonClass, textareaClass,
 } from "../SharedComponents/adminStyles";
 import TeamMemberRow from "./TeamMemberRow";
-import { emptyFeature, emptyLink, emptyMember, problemWith, toForm, toProject } from "./projectForm";
+import { emptyFeature, emptyLink, emptyMember, moved, problemWith, toForm, toProject } from "./projectForm";
+import useDragOrder from "./useDragOrder";
 
 const TAGLINE_MAX = 120;
 const SCREENSHOTS_MAX = 12;
@@ -154,6 +155,21 @@ const ProjectFormModal = ({ project, confirm, onClose, onSaved }) => {
   const removeRow = (list, key) => setForm((f) => ({ ...f, [list]: f[list].filter((r) => r.key !== key) }));
   const trackUpload = (name) => (active) => setUploading(active ? name : null);
 
+  const [announcement, setAnnouncement] = useState("");
+  const memberName = (member, i) => member.name.trim() || `member ${i + 1}`;
+  const { listRef: teamRef, handleProps, from: draggedMember, gap } = useDragOrder({
+    count: form.team.length,
+    disabled: busy,
+    onMove: (from, to) => {
+      setForm((f) => ({ ...f, team: moved(f.team, from, to) }));
+      setAnnouncement(`${memberName(form.team[from], from)} moved to position ${to + 1} of ${form.team.length}.`);
+    },
+  });
+  const dropLine = (i) => {
+    if (gap === i) return "above";
+    return gap === form.team.length && i === form.team.length - 1 ? "below" : null;
+  };
+
   const usedTypes = form.links.map((l) => l.type);
   const freeType = Object.keys(PROJECT_LINK_TYPES).find((type) => !usedTypes.includes(type));
 
@@ -268,18 +284,26 @@ const ProjectFormModal = ({ project, confirm, onClose, onSaved }) => {
           <Technologies values={form.technologies} draft={techDraft} setDraft={setTechDraft} onChange={(technologies) => set({ technologies })} />
         </Group>
 
-        <Group title="Team" hint="Search for the members who built it. Their name, photo and LinkedIn come from their account and stay up to date. You can also type the name of someone without an account.">
-          {form.team.map((member) => (
-            <TeamMemberRow
-              key={member.key}
-              member={member}
-              linkedIds={form.team.map((m) => m.userId).filter(Boolean)}
-              onChange={(changes) => setRow("team", member.key, changes)}
-              below={below}
-              className={line}
-              removeButton={<RemoveButton label={`Remove ${member.name || "member"}`} onClick={() => removeRow("team", member.key)} />}
-            />
-          ))}
+        <Group title="Team" hint="Search for the members who built it. Their name, photo and LinkedIn come from their account and stay up to date. You can also type the name of someone without an account. They show in this order: drag a row by its handle to move it.">
+          <p aria-live="polite" className="sr-only">{announcement}</p>
+          <div ref={teamRef} className="space-y-2.5 empty:hidden">
+            {form.team.map((member, i) => (
+              <TeamMemberRow
+                key={member.key}
+                member={member}
+                linkedIds={form.team.map((m) => m.userId).filter(Boolean)}
+                onChange={(changes) => setRow("team", member.key, changes)}
+                removeButton={<RemoveButton label={`Remove ${member.name || "member"}`} onClick={() => removeRow("team", member.key)} />}
+                dragging={draggedMember === i}
+                dropLine={dropLine(i)}
+                dragHandle={{
+                  ...handleProps(i),
+                  disabled: busy || form.team.length < 2,
+                  "aria-label": `Move ${memberName(member, i)}, position ${i + 1} of ${form.team.length}. Use the up and down arrow keys.`,
+                }}
+              />
+            ))}
+          </div>
           {form.team.length < 60 && <AddButton onClick={() => addRow("team", emptyMember())}>Add member</AddButton>}
         </Group>
 
